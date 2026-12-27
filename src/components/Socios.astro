@@ -46,7 +46,7 @@ const total = dois(socios.length);
 <style>
   .palco { margin-top: clamp(40px, 5vw, 68px); container-type: inline-size; }
   .cartoes { position: relative; display: grid; gap: 16px; }
-  .cartao { position: relative; display: flex; flex-direction: column-reverse; overflow: hidden; border-radius: 24px; background: var(--creme); }
+  .cartao { position: relative; display: flex; flex-direction: column-reverse; overflow: hidden; background: var(--creme); }
   .retrato { position: relative; aspect-ratio: 1 / 1.05; }
   .retrato > :global(img) { top: -9%; height: 118%; }
   .painel { color: var(--corpo); outline: 0; }
@@ -70,7 +70,7 @@ const total = dois(socios.length);
   /* Desktop: um card aberto; o outro vira uma faixa que se expande ao clicar */
   @media (min-width: 900px) and (scripting: enabled) {
     .cartoes { --tira: clamp(84px, 9cqw, 112px); --vao: 10px; --aberto: calc(100cqw - var(--tira) - var(--vao)); --texto-l: calc(var(--aberto) * 0.58); --abre: 0.9s cubic-bezier(0.16, 1, 0.3, 1); display: flex; gap: var(--vao); height: clamp(600px, 50cqw, 620px); }
-    .cartao { flex: none; flex-direction: row; width: var(--tira); border-radius: 28px; background: var(--navy-fundo); transition: width var(--abre); }
+    .cartao { flex: none; flex-direction: row; width: var(--tira); background: var(--navy-fundo); transition: width var(--abre); }
     .cartao.aberto { width: var(--aberto); cursor: pointer; }
     .painel { flex: none; width: 0; overflow: hidden; background: #2c3442; visibility: hidden; transition: width var(--abre), background-color 0.4s ease, visibility 0s 0.4s; }
     .aberto .painel { width: var(--texto-l); background: var(--creme); visibility: visible; transition-delay: 0s; }
@@ -87,7 +87,7 @@ const total = dois(socios.length);
 
     .tira { position: absolute; inset: 0; display: block; width: 100%; color: #fff; background: linear-gradient(to top, rgb(7 17 32 / 0.72), rgb(7 17 32 / 0) 62%); transition: opacity 0.4s ease 0.35s, visibility 0s; }
     .aberto .tira { opacity: 0; visibility: hidden; transition: opacity 0.12s ease, visibility 0s 0.12s; }
-    .tira:focus-visible { outline-offset: -5px; border-radius: 28px; }
+    .tira:focus-visible { outline-offset: -5px; }
     .num { position: absolute; top: 22px; left: 0; right: 0; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.08em; text-align: center; color: rgb(255 255 255 / 0.85); }
     .nome { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; writing-mode: vertical-rl; rotate: 180deg; display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 1rem; line-height: 1.2; white-space: nowrap; }
     .nome small { font-weight: 400; font-size: 0.8125rem; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.82); }
