@@ -12,6 +12,37 @@ if (origem.length) {
   });
 }
 
+/* ---------- Rolagem: linha do cabeçalho e parallax das fotos ----------
+   A foto anda um pouco mais devagar que a página, dentro da moldura fixa. */
+const topo = $('[data-topo]')!;
+const parado = matchMedia('(prefers-reduced-motion: reduce)');
+const CURSO = 0.12; // sobra da foto em cada lado; igual ao CSS de [data-parallax]
+const naTela = new Set<HTMLElement>();
+let pedido = 0;
+const rolar = () => {
+  pedido = 0;
+  topo.classList.toggle('rolou', scrollY > 8);
+  if (parado.matches) return;
+  const alto = innerHeight;
+  const medidas = [...naTela].map((m) => [m, m.getBoundingClientRect()] as const);
+  for (const [m, r] of medidas) {
+    const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - alto / 2) / ((alto + r.height) / 2)));
+    (m.firstElementChild as HTMLElement).style.transform = `translate3d(0, ${(-p * CURSO * r.height).toFixed(2)}px, 0)`;
+  }
+};
+const pedir = () => (pedido ||= requestAnimationFrame(rolar));
+const olheiro = new IntersectionObserver(
+  (es) => {
+    es.forEach((e) => naTela[e.isIntersecting ? 'add' : 'delete'](e.target as HTMLElement));
+    pedir();
+  },
+  { rootMargin: '15% 0px' },
+);
+$$<HTMLElement>('[data-parallax]').forEach((m) => olheiro.observe(m));
+addEventListener('scroll', pedir, { passive: true });
+addEventListener('resize', pedir);
+rolar();
+
 /* ---------- Cabeçalho ---------- */
 const acao = $<HTMLElement>('[data-acao]')!;
 const ctaHero = $('[data-cta-hero]');
@@ -141,13 +172,12 @@ if (!semMovimento.matches) {
 $$<HTMLElement>('[data-servicos]').forEach((s) => {
   const botoes = $$<HTMLButtonElement>('[aria-expanded]', s);
   const imagens = $$('[data-imagem]', s);
-  botoes.forEach((b, i) =>
-    b.addEventListener('click', () => {
-      const abrir = b.getAttribute('aria-expanded') !== 'true';
-      botoes.forEach((x) => x.setAttribute('aria-expanded', String(x === b && abrir)));
-      if (abrir) imagens.forEach((im, j) => im.classList.toggle('ativa', j === i));
-    }),
-  );
+  const mostrar = (i: number, abrir = true) => {
+    botoes.forEach((x, j) => x.setAttribute('aria-expanded', String(j === i && abrir)));
+    if (abrir) imagens.forEach((im, j) => im.classList.toggle('ativa', j === i));
+  };
+  botoes.forEach((b, i) => b.addEventListener('click', () => mostrar(i, b.getAttribute('aria-expanded') !== 'true')));
+  $$<HTMLElement>('[data-abre-servico]').forEach((c) => c.addEventListener('click', () => mostrar(Number(c.dataset.abreServico))));
 });
 
 /* ---------- Ler mais (o texto inteiro já está no HTML) ---------- */

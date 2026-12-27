@@ -6,7 +6,7 @@ import Orcamento from './Orcamento.astro';
 import Rotulo from './Rotulo.astro';
 ---
 <section id="contato" class="chamada escuro">
-  <Image src={fotoObra('art-life/05')} alt="" widths={[640, 1080, 1600, 2400]} sizes="100vw" format="webp" quality={72} />
+  <div class="fundo" data-parallax><Image src={fotoObra('art-life/05')} alt="" widths={[640, 1080, 1600, 2400]} sizes="100vw" format="webp" quality={72} /></div>
   <div class="faixa">
     <Rotulo>Contato</Rotulo>
     <h2>Agende a <em>visita técnica</em> e receba o orçamento detalhado</h2>
@@ -16,7 +16,8 @@ import Rotulo from './Rotulo.astro';
 </section>
 <style>
   .chamada { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(86svh, 780px); color: var(--creme); }
-  .chamada > :global(img) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .fundo { position: absolute; inset: 0; z-index: -2; }
+  .fundo :global(img) { object-position: 50% 30%; }
   .chamada::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(7 17 32 / 0.96) 0%, rgb(7 17 32 / 0.86) 40%, rgb(13 27 46 / 0.4) 72%, rgb(13 27 46 / 0.05) 100%); }
   .faixa { width: 100%; padding-block: 200px clamp(48px, 6vw, 84px); }
   h2 { max-width: 15em; }

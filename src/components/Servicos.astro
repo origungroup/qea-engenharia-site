@@ -13,10 +13,10 @@ import Rotulo from './Rotulo.astro';
       <h2>O que a QEA <em>faz</em></h2>
       <p class="sub">A QEA executa e gerencia obras residenciais e comerciais no Rio de Janeiro e, com arquitetos parceiros, em São Paulo. O projeto é do arquiteto; a execução, a gestão dos fornecedores e a entrega são da QEA.</p>
     </div>
-    <div class="grade" data-servicos>
+    <div class="grade" id="lista-servicos" data-servicos>
       <div class="palco">
         {servicos.map((s, i) => (
-          <figure class:list={[i === 0 && 'ativa']} data-imagem>
+          <figure class:list={[i === 0 && 'ativa']} data-imagem data-parallax>
             <Image src={fotoObra(s.foto)} alt={s.alt} widths={[480, 720, 1080, 1440]} sizes="(min-width: 900px) 46vw, 90vw" format="webp" quality={76} style={`object-position:${s.foco}`} />
             {s.credito && <figcaption>{s.credito}</figcaption>}
           </figure>
@@ -44,7 +44,6 @@ import Rotulo from './Rotulo.astro';
   .palco { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 8px; background: var(--creme); }
   figure { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.4s ease-out, visibility 0s 0.4s; }
   figure.ativa { opacity: 1; visibility: visible; transition-delay: 0s; }
-  figure :global(img) { width: 100%; height: 100%; object-fit: cover; }
   figcaption { position: absolute; inset: auto 0 0; padding: 56px 18px 14px; font-size: 0.8125rem; line-height: 1.4; color: var(--creme); background: linear-gradient(to top, rgb(7 17 32 / 0.82), rgb(7 17 32 / 0)); }
 
   li { border-bottom: 1px solid var(--linha); }

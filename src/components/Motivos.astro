@@ -6,7 +6,7 @@ import Orcamento from './Orcamento.astro';
 import Rotulo from './Rotulo.astro';
 ---
 <section id="por-que" class="motivos escuro">
-  <Image src={fotoObra('bluma/05')} alt="" widths={[640, 1080, 1440, 1792]} sizes="100vw" format="webp" quality={74} />
+  <div class="fundo" data-parallax><Image src={fotoObra('bluma/05')} alt="" widths={[640, 1080, 1440, 1792]} sizes="100vw" format="webp" quality={74} /></div>
   <div class="faixa">
     <div class="abre">
       <Rotulo>Diferenciais</Rotulo>
@@ -26,7 +26,8 @@ import Rotulo from './Rotulo.astro';
 </section>
 <style>
   .motivos { position: relative; isolation: isolate; overflow: hidden; color: rgb(247 244 239 / 0.88); }
-  .motivos > :global(img) { position: absolute; z-index: -2; left: 0; top: 0; width: 100%; height: 440px; object-fit: cover; object-position: 50% 22%; }
+  .fundo { position: absolute; z-index: -2; inset: 0 0 auto; height: 440px; }
+  .fundo :global(img) { object-position: 50% 22%; }
   .motivos::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(13 27 46 / 0.3) 0, rgb(13 27 46 / 0.62) 200px, var(--navy) 440px); }
   .faixa { padding-block: 190px var(--secao); }
   h2 { font-size: clamp(2.75rem, 7vw, 6.25rem); line-height: 0.98; letter-spacing: -0.018em; }
@@ -35,7 +36,8 @@ import Rotulo from './Rotulo.astro';
   li h3 { font-size: 1.625rem; line-height: 1.14; }
   li p { margin-top: 10px; text-wrap: pretty; }
   @media (min-width: 700px) {
-    .motivos > :global(img) { height: 100%; object-position: 50% 45%; }
+    .fundo { height: 100%; }
+    .fundo :global(img) { object-position: 50% 45%; }
     .motivos::after { background: linear-gradient(to top, rgb(7 17 32 / 0.97) 0%, rgb(7 17 32 / 0.93) 50%, rgb(10 22 39 / 0.8) 68%, rgb(13 27 46 / 0.7) 84%, rgb(13 27 46 / 0.34) 100%); }
     .faixa { padding-block: clamp(110px, 12vw, 180px) clamp(72px, 7vw, 104px); }
     ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin: clamp(56px, 8vw, 116px) 0 56px; }

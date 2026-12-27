@@ -12,7 +12,7 @@ import Rotulo from './Rotulo.astro';
     <div class="dupla">
       {socios.map((s) => (
         <article>
-          <div class="foto"><Image src={fotoPessoa(s.foto)} alt={`${s.nome}, ${s.cargo.toLowerCase().replace('qea', 'QEA')}`} widths={[420, 640, 1000]} sizes="(min-width: 760px) 44vw, 90vw" format="webp" quality={78} /></div>
+          <div class="foto" data-parallax><Image src={fotoPessoa(s.foto)} alt={`${s.nome}, ${s.cargo.toLowerCase().replace('qea', 'QEA')}`} widths={[420, 640, 1000]} sizes="(min-width: 760px) 44vw, 90vw" format="webp" quality={78} /></div>
           <h3>{s.nome}</h3>
           <p class="cargo">{s.cargo}</p>
           <p class="papel">{s.papel}</p>

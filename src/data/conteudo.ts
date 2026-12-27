@@ -1,6 +1,15 @@
 /** Textos da página: base da Pilon, revisados em 26/12/2026 com aprovação do responsável pelo site.
  *  Os originais estão no documento "Textos do site QEA", no Drive. */
 export const primeiraDobra = {
+  chapeu: 'Execução e gerenciamento de obras',
+  trabalho: 'Conheça nosso trabalho',
+  /** Mesma ordem de `servicos`: cada card abre o serviço correspondente. */
+  tipos: [
+    { titulo: 'Apartamentos', texto: 'Reforma completa' },
+    { titulo: 'Casas', texto: 'Construção' },
+    { titulo: 'Gerenciamento', texto: 'Até a conclusão' },
+    { titulo: 'Comercial', texto: 'Lojas e espaços' },
+  ],
   subtitulo:
     'A QEA executa e gerencia reformas e construções residenciais de alto padrão no Rio de Janeiro, a partir do projeto assinado pelo arquiteto. Em São Paulo, atua com arquitetos parceiros.',
 };

@@ -20,7 +20,7 @@ import Rotulo from './Rotulo.astro';
           {posicionamento.fotos.map((f) => (
             <li>
               <figure>
-                <Image src={fotoObra(f.foto)} alt={copia ? '' : f.alt} widths={[400, 600, 800]} sizes="(min-width: 760px) 400px, 264px" format="webp" quality={74} />
+                <div class="moldura" data-parallax><Image src={fotoObra(f.foto)} alt={copia ? '' : f.alt} widths={[400, 600, 800]} sizes="(min-width: 760px) 400px, 264px" format="webp" quality={74} /></div>
                 <figcaption><strong>{f.obra}</strong>{f.credito && <span>{f.credito}</span>}</figcaption>
               </figure>
             </li>
@@ -43,7 +43,7 @@ import Rotulo from './Rotulo.astro';
   .fita { display: flex; width: max-content; animation: andar 72s linear infinite; }
   ul { display: flex; flex: none; gap: var(--v); padding-right: var(--v); }
   li { width: var(--l); }
-  li :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .moldura { position: relative; aspect-ratio: 4 / 5; }
   figcaption { margin-top: 12px; font-size: 0.8125rem; line-height: 1.5; color: var(--grafite); }
   figcaption strong { display: block; font-weight: 500; color: var(--navy); }
   figcaption span { display: block; }
