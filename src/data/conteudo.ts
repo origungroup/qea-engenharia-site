@@ -3,13 +3,34 @@
 export const primeiraDobra = {
   subtitulo:
     'A QEA executa e gerencia reformas e construções residenciais de alto padrão no Rio de Janeiro, a partir do projeto assinado pelo arquiteto. Em São Paulo, atua com arquitetos parceiros.',
-  itens: [
-    'Um engenheiro responde pela sua obra',
-    'Execução e gerenciamento, do início à entrega',
-    'Cada etapa documentada com fotos, vídeos e relatório',
-    'Escritório próprio na Barra da Tijuca',
+};
+
+/** Posicionamento da marca, logo abaixo da primeira dobra. Uma foto por obra. */
+export const posicionamento = {
+  texto: [
+    'Da sala aberta para o mar no Oceana Golf à residência Art Life, no Recreio, as obras da QEA têm em comum a presença de quem responde por elas: dois engenheiros sócios, com escritório próprio na Barra da Tijuca.',
+    'O projeto é do arquiteto. Torná-lo real, com fidelidade, é o compromisso da QEA em apartamentos, casas e espaços comerciais.',
+  ],
+  fotos: [
+    { foto: 'art-life/15', obra: 'Art Life', alt: 'Passarela entre a pele de vidro e os brises de madeira da residência Art Life' },
+    { foto: 'oceana-golf/04', obra: 'Oceana Golf', alt: 'Mesa de jantar do Oceana Golf com a varanda e o mar ao fundo', credito: 'Projeto: Patricia Braga, arquiteta' },
+    { foto: 'perola-esmalteria/08', obra: 'Pérola Esmalteria', alt: 'Poltrona rosa diante de arco iluminado na Pérola Esmalteria' },
+    { foto: 'alphaville-marica/03', obra: 'Alphaville Maricá', alt: 'Cozinha com bancada de madeira e banquetas claras em Alphaville Maricá' },
+    { foto: 'bluma/04', obra: 'Bluma', alt: 'Mesa clara sob vigas de madeira escura na Bluma' },
+    { foto: 'barra-da-tijuca/02', obra: 'Apartamento na Barra da Tijuca', alt: 'Sala com piso de madeira aberta para a varanda na Barra da Tijuca' },
+    { foto: 'botafogo/01', obra: 'Espaço comercial em Botafogo', alt: 'Lavabo com parede de tijolo aparente e espelho redondo em Botafogo' },
+    { foto: 'cobertura-recreio/15', obra: 'Cobertura no Recreio', alt: 'Sala da cobertura no Recreio com forro iluminado e tapete claro' },
+    { foto: 'sao-conrado/05', obra: 'Apartamento em São Conrado', alt: 'Mesa redonda de madeira na sala do apartamento em São Conrado' },
   ],
 };
+
+/** Só números que constam nos textos aprovados pela Pilon. */
+export const numeros = [
+  { antes: '+', valor: 7000, unidade: 'm²', titulo: 'Construídos e reformados', texto: 'No Rio de Janeiro e em São Paulo' },
+  { valor: 5, unidade: 'anos', titulo: 'De obras executadas', texto: 'Em apartamentos, casas e espaços comerciais' },
+  { valor: 450, unidade: 'm²', titulo: 'Da fundação à conclusão', texto: 'Área aproximada da residência Art Life, no Recreio' },
+  { valor: 5, unidade: 'meses', titulo: 'Reforma completa', texto: 'Oceana Golf, apartamento de cerca de 250 m²' },
+];
 
 export const motivos = [
   {
@@ -36,16 +57,18 @@ export const motivos = [
 
 export const servicos = [
   {
-    titulo: 'Reforma completa de apartamento.',
+    icone: 'apartamento',
+    titulo: 'Reforma completa de apartamento',
     texto:
       'Elétrica, hidráulica, impermeabilização, forro e revestimentos numa obra só, com uma empresa responsável do início à entrega.',
-    foto: 'oceana-golf/08',
-    alt: 'Sala do Oceana Golf com sofá claro, painéis de madeira e luz indireta',
+    foto: 'oceana-golf/15',
+    alt: 'Mesa de jantar redonda de madeira e cozinha escura integrada no Oceana Golf',
     credito: 'Projeto: Patricia Braga, arquiteta',
-    foco: '50% 55%',
+    foco: '50% 50%',
   },
   {
-    titulo: 'Construção e reconstrução de casas.',
+    icone: 'casa',
+    titulo: 'Construção e reconstrução de casas',
     texto:
       'Da fundação à entrega, inclusive quando a estrutura existente não comporta o projeto e a reforma vira reconstrução.',
     foto: 'art-life/03',
@@ -53,19 +76,21 @@ export const servicos = [
     foco: '50% 40%',
   },
   {
-    titulo: 'Gerenciamento de obra.',
+    icone: 'gestao',
+    titulo: 'Gerenciamento de obra',
     texto:
       'A QEA assume a gestão da obra, mesmo já iniciada, e coordena etapas e fornecedores até a conclusão.',
-    foto: 'art-life/12',
-    alt: 'Cozinha da residência Art Life com ilha preta e portas de vidro',
+    foto: 'alphaville-marica/02',
+    alt: 'Cozinha, jantar e sala integrados em Alphaville Maricá, com marcenaria, pedra e iluminação embutida',
     foco: '50% 50%',
   },
   {
-    titulo: 'Reforma comercial.',
+    icone: 'loja',
+    titulo: 'Reforma comercial',
     texto: 'Lojas e espaços comerciais, como a Pérola Esmalteria e a Cheirin Bão.',
-    foto: 'perola-esmalteria/17',
-    alt: 'Área de atendimento da Pérola Esmalteria com poltronas e parede iluminada',
-    foco: '50% 60%',
+    foto: 'perola-esmalteria/09',
+    alt: 'Interior da Pérola Esmalteria com expositor de esmaltes, poltronas e luz linear',
+    foco: '50% 50%',
   },
 ];
 

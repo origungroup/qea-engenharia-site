@@ -4,9 +4,11 @@ import { fotoObra } from '../data/fotos';
 import { destaques, outras } from '../data/obras';
 import Orcamento from './Orcamento.astro';
 import Seta from './Seta.astro';
+import Rotulo from './Rotulo.astro';
 ---
 <section id="obras" class="secao">
   <div class="faixa">
+    <Rotulo>Portfólio</Rotulo>
     <h2>Obras <em>executadas</em> pela QEA</h2>
 
     {destaques.map((o) => (

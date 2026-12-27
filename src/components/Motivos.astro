@@ -3,11 +3,13 @@ import { Image } from 'astro:assets';
 import { fotoObra } from '../data/fotos';
 import { motivos } from '../data/conteudo';
 import Orcamento from './Orcamento.astro';
+import Rotulo from './Rotulo.astro';
 ---
 <section id="por-que" class="motivos escuro">
   <Image src={fotoObra('bluma/05')} alt="" widths={[640, 1080, 1440, 1792]} sizes="100vw" format="webp" quality={74} />
   <div class="faixa">
     <div class="abre">
+      <Rotulo>Diferenciais</Rotulo>
       <h2>Por que <em>escolher</em> a QEA</h2>
       <p class="sub">O que o cliente encontra numa obra da QEA, do orçamento à entrega.</p>
     </div>

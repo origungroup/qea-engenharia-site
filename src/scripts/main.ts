@@ -78,6 +78,78 @@ $$<HTMLElement>('[data-carrossel]').forEach((c) => {
   pintar();
 });
 
+/* ---------- Letreiro de fotos: desacelera com o cursor em cima ---------- */
+$$<HTMLElement>('[data-letreiro]').forEach((l) => {
+  const anim = l.firstElementChild!.getAnimations()[0];
+  if (!anim) return;
+  const pausa = $<HTMLButtonElement>('[data-pausa]', l.parentElement!)!;
+  let alvo = 1;
+  let taxa = 1;
+  let quadro = 0;
+  const ajustar = () => {
+    taxa += (alvo - taxa) * 0.12;
+    const fim = Math.abs(alvo - taxa) < 0.01;
+    if (fim) taxa = alvo;
+    anim.playbackRate = taxa;
+    quadro = fim ? 0 : requestAnimationFrame(ajustar);
+  };
+  const ritmo = (v: number) => {
+    alvo = v;
+    quadro ||= requestAnimationFrame(ajustar);
+  };
+  l.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ritmo(0.5));
+  l.addEventListener('pointerleave', () => ritmo(1));
+  pausa.hidden = false;
+  pausa.addEventListener('click', () => {
+    const parar = anim.playState !== 'paused';
+    parar ? anim.pause() : anim.play();
+    pausa.setAttribute('aria-pressed', String(parar));
+  });
+});
+
+/* ---------- Números: contam ao chegar ao centro da tela ---------- */
+if (!semMovimento.matches) {
+  const contar = (el: HTMLElement) => {
+    const ate = Number(el.dataset.ate);
+    const dura = ate > 100 ? 2000 : 1300;
+    const t0 = performance.now();
+    const passo = (t: number) => {
+      const p = Math.min(1, Math.max(0, (t - t0) / dura));
+      el.textContent = Math.round(ate * (1 - (1 - p) ** 3)).toLocaleString('pt-BR', { useGrouping: 'always' } as unknown as Intl.NumberFormatOptions);
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const vigia = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        vigia.unobserve(e.target);
+        contar(e.target as HTMLElement);
+      }),
+    { rootMargin: '-28% 0px -28%' },
+  );
+  $$<HTMLElement>('[data-ate]').forEach((el) => {
+    if (el.getBoundingClientRect().bottom < 0) return;
+    el.style.minWidth = `${el.offsetWidth / parseFloat(getComputedStyle(el).fontSize)}em`;
+    el.textContent = '0';
+    vigia.observe(el);
+  });
+}
+
+/* ---------- Serviços: abre um por vez e troca a foto ---------- */
+$$<HTMLElement>('[data-servicos]').forEach((s) => {
+  const botoes = $$<HTMLButtonElement>('[aria-expanded]', s);
+  const imagens = $$('[data-imagem]', s);
+  botoes.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      const abrir = b.getAttribute('aria-expanded') !== 'true';
+      botoes.forEach((x) => x.setAttribute('aria-expanded', String(x === b && abrir)));
+      if (abrir) imagens.forEach((im, j) => im.classList.toggle('ativa', j === i));
+    }),
+  );
+});
+
 /* ---------- Ler mais (o texto inteiro já está no HTML) ---------- */
 $$<HTMLButtonElement>('[data-ler]').forEach((b) => {
   const resto = document.getElementById(b.getAttribute('aria-controls')!)!;

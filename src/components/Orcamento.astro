@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-interface Props { texto?: string; ouro?: boolean; class?: string; sobre?: string; }
-const { texto = site.orcamento, ouro, class: c, sobre } = Astro.props;
+interface Props { texto?: string }
+const { texto = site.orcamento } = Astro.props;
 ---
-<a href={site.formulario} data-orcamento class:list={['btn', ouro && 'btn--ouro', c]}>{texto}{sobre && <span class="oculto">: {sobre}</span>}</a>
+<a href={site.formulario} data-orcamento class="btn"><span>{texto}</span><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2.5 10h15M11 3.5l6.5 6.5-6.5 6.5" /></svg></i></a>

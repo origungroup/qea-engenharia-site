@@ -3,10 +3,12 @@ import { Image } from 'astro:assets';
 import { fotoObra } from '../data/fotos';
 import { site } from '../data/site';
 import Orcamento from './Orcamento.astro';
+import Rotulo from './Rotulo.astro';
 ---
 <section id="contato" class="chamada escuro">
   <Image src={fotoObra('art-life/05')} alt="" widths={[640, 1080, 1600, 2400]} sizes="100vw" format="webp" quality={72} />
   <div class="faixa">
+    <Rotulo>Contato</Rotulo>
     <h2>Agende a <em>visita técnica</em> e receba o orçamento detalhado</h2>
     <p class="sub">Deixe seu contato. A QEA retorna para entender a obra e marcar a visita técnica.</p>
     <Orcamento texto={site.visita} />
