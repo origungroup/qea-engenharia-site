@@ -29,7 +29,7 @@
 /* Reservas com a mesma medida das fontes da marca: o texto não pula ao carregar */
 @font-face { font-family: 'Cormorant Fallback'; src: local('Georgia'); font-weight: 400 500; size-adjust: 88%; ascent-override: 105%; descent-override: 32.6%; line-gap-override: 0%; }
 @font-face { font-family: 'Cormorant Fallback'; src: local('Georgia Italic'), local('Georgia-Italic'); font-weight: 400 500; font-style: italic; size-adjust: 71%; ascent-override: 130%; descent-override: 40%; line-gap-override: 0%; }
-@font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); font-weight: 400 500; size-adjust: 110.5%; ascent-override: 86%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); font-weight: 300 500; size-adjust: 110.5%; ascent-override: 86%; descent-override: 22%; line-gap-override: 0%; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cabecalho) + 12px); -webkit-text-size-adjust: 100%; }
@@ -88,7 +88,7 @@ h1 em, h2 em { font-style: italic; color: var(--ouro); white-space: nowrap; }
 }
 
 /* Botão de vidro, sobre foto */
-.btn--vidro { border: 1px solid rgb(255 255 255 / 0.6); background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; transition: color 0.25s ease; }
+.btn--vidro { border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; transition: color 0.25s ease; }
 .btn--vidro i { margin-right: -1px; }
 .btn--vidro i::before { background: rgb(255 255 255 / 0.24); transition: transform 0.95s var(--mola), background-color 0.3s ease; }
 .btn--vidro:is(:focus-visible, :active) { color: var(--navy-fundo); }
@@ -114,7 +114,26 @@ h1 em, h2 em { font-style: italic; color: var(--ouro); white-space: nowrap; }
 /* Foto que abre a galeria */
 .foto { position: relative; display: block; width: 100%; overflow: hidden; background: #ddd6c8; }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
-button.foto { cursor: zoom-in; }
+
+/* Foto clicável: aproxima, escurece e mostra "Ver Projeto" no centro.
+   O zoom usa `scale`; o parallax usa `transform`, então os dois convivem. */
+button.foto img { transition: scale 0.55s cubic-bezier(0.22, 0.8, 0.3, 1); }
+button.foto::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.22); opacity: 0; transition: opacity 0.4s ease; }
+.ver {
+  position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%;
+  display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 20px 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.15); border-radius: 99px;
+  background: rgb(84 84 82 / 0.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: #fff; font-weight: 500; font-size: 0.875rem; line-height: 1; white-space: nowrap;
+  opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+}
+.ver::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+button.foto:focus-visible img { scale: 1.06; }
+button.foto:focus-visible::after, button.foto:focus-visible .ver { opacity: 1; }
+@media (hover: hover) {
+  button.foto:hover img { scale: 1.06; }
+  button.foto:hover::after, button.foto:hover .ver { opacity: 1; }
+}
 
 /* Parallax: a moldura fica parada e a foto, mais alta que ela, desliza por dentro (main.ts) */
 [data-parallax] { overflow: hidden; }
