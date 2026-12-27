@@ -31,13 +31,14 @@ import Orcamento from './Orcamento.astro';
   <p class="selo">{site.creditoOceana}</p>
 </section>
 <style>
-  .hero { --m: 20px; position: relative; isolation: isolate; overflow: hidden; background: #17110c; display: flex; flex-direction: column; justify-content: space-between; gap: 104px; min-height: calc(100svh - var(--cabecalho) - 8px); margin: 0 8px 8px; padding: 28px var(--m) var(--m); border-radius: 20px; color: var(--creme); }
-  /* No celular a foto ocupa o alto: a janela fica no vão entre o título e a descrição */
-  .quadro { position: absolute; inset: 0 0 auto; height: 560px; z-index: -2; }
+  .hero { --m: 20px; position: relative; isolation: isolate; overflow: hidden; background: #17110c; display: flex; flex-direction: column; gap: 16px; min-height: calc(100svh - var(--cabecalho) - 8px); margin: 0 8px 8px; padding: 28px var(--m) var(--m); border-radius: 20px; color: var(--creme); }
+  .quadro { position: absolute; inset: 0; z-index: -2; }
   .quadro :global(img) { object-position: 50% 50%; }
   /* Sombra neutra só atrás dos textos, no alto e na base; o centro da foto fica livre */
   .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
-    linear-gradient(to bottom, rgb(20 14 9 / 0.62) 0, rgb(20 14 9 / 0.5) 140px, rgb(20 14 9 / 0) 195px, rgb(20 14 9 / 0) 225px, rgb(20 14 9 / 0.7) 270px, rgb(20 14 9 / 0.76) 440px, #17110c 558px); }
+    linear-gradient(to bottom, rgb(20 14 9 / 0.62) 0, rgb(20 14 9 / 0.5) 140px, rgb(20 14 9 / 0) 210px),
+    linear-gradient(to top, rgb(20 14 9 / 0.84) 0, rgb(20 14 9 / 0.7) 320px, rgb(20 14 9 / 0) 400px); }
+  .alto { margin-bottom: auto; padding-bottom: 88px; }
   .alto, .linha, .selo { text-shadow: 0 1px 16px rgb(20 14 9 / 0.35); }
 
   .chapeu { display: flex; align-items: center; gap: 9px; font-size: 0.6875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -49,30 +50,32 @@ import Orcamento from './Orcamento.astro';
   .acoes :global(.btn) { --alto: 54px; --bola: 38px; --cheio: 24; }
   @media (max-width: 359px) { .acoes :global(.btn) { gap: 8px; font-size: 0.9375rem; } .chapeu { letter-spacing: 0.05em; } }
 
-  /* Bandeja de vidro com os tipos de serviço */
-  .bandeja { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 7px; border: 1px solid rgb(255 255 255 / 0.15); border-radius: 18px; background: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(16px) brightness(0.85); backdrop-filter: blur(16px) brightness(0.85); }
-  .bandeja a { display: flex; flex-direction: column; height: 100%; padding: 10px 11px 11px 13px; border-radius: 12px; background: rgb(255 255 255 / 0.1); line-height: 1.35; text-decoration: none; transition: background-color 0.3s ease; }
-  .bandeja span { margin-bottom: 8px; font-size: 0.75rem; letter-spacing: 0.08em; color: rgb(255 255 255 / 0.82); }
+  /* Bandeja de vidro com os tipos de serviço (não aparece no celular) */
+  .bandeja { display: none; gap: 7px; padding: 7px; border: 1px solid rgb(255 255 255 / 0.15); border-radius: 18px; background: rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(16px) brightness(0.85); backdrop-filter: blur(16px) brightness(0.85); }
+  .bandeja a { display: flex; flex-direction: column; height: 100%; padding: 12px 15px 13px; border-radius: 12px; background: rgb(255 255 255 / 0.1); line-height: 1.35; text-decoration: none; transition: background-color 0.3s ease; }
+  .bandeja span { margin-bottom: 24px; font-size: 0.75rem; letter-spacing: 0.08em; color: rgb(255 255 255 / 0.82); }
   .bandeja strong { font-weight: 500; font-size: 0.875rem; color: #fff; }
   .bandeja small { margin-top: 3px; font-size: 0.8125rem; color: rgb(255 255 255 / 0.82); }
   @media (hover: hover) { .bandeja a:hover { background: rgb(255 255 255 / 0.2); } }
-  .selo { margin-top: -90px; font-size: 0.75rem; line-height: 1.4; }
+  .selo { font-size: 0.75rem; line-height: 1.4; }
 
   @media (min-width: 620px) {
     .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .acoes :global(.btn) { --alto: 52px; --bola: 36px; --cheio: 15; gap: 18px; padding-left: 22px; font-size: 0.9375rem; }
-    .bandeja { grid-template-columns: repeat(4, 1fr); }
-    .bandeja a { padding: 12px 15px 13px; }
-    .bandeja span { margin-bottom: 24px; }
+    .bandeja { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .hero::after { background:
+      linear-gradient(to bottom, rgb(20 14 9 / 0.62) 0, rgb(20 14 9 / 0.5) 160px, rgb(20 14 9 / 0) 240px),
+      linear-gradient(to top, rgb(20 14 9 / 0.84) 0, rgb(20 14 9 / 0.7) 370px, rgb(20 14 9 / 0) 460px); }
   }
   @media (min-width: 760px) {
-    .hero { --m: clamp(36px, 3.4vw, 56px); gap: 56px; min-height: calc(100svh - var(--cabecalho) - 24px); margin: 0 clamp(12px, 0.95vw, 18px) 24px; padding: clamp(36px, 6svh, 58px) var(--m) var(--m); border-radius: 28px; }
-    .quadro { height: auto; bottom: 0; }
+    .hero { --m: clamp(36px, 3.4vw, 56px); gap: 0; min-height: calc(100svh - var(--cabecalho) - 24px); margin: 0 clamp(12px, 0.95vw, 18px) 24px; padding: clamp(36px, 6svh, 58px) var(--m) var(--m); border-radius: 28px; }
     .quadro :global(img) { object-position: 50% 33%; }
     .hero::after { background:
       linear-gradient(to bottom, rgb(20 14 9 / 0.64) 0, rgb(20 14 9 / 0.52) 22%, rgb(20 14 9 / 0) 44%),
       linear-gradient(to top, rgb(20 14 9 / 0.68) 0, rgb(20 14 9 / 0.5) 22%, rgb(20 14 9 / 0) 44%); }
     /* Halo que acompanha os textos em qualquer largura */
+    .alto { padding-bottom: 0; }
+    .base { margin-top: 56px; }
     .alto, .esq { position: relative; width: fit-content; }
     .alto::before, .esq::before { content: ''; position: absolute; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgb(20 14 9 / 0.6) 0, rgb(20 14 9 / 0.52) 55%, rgb(20 14 9 / 0) 100%); }
     .alto::before { inset: 20% -16% -34% -22%; }

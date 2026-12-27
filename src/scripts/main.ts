@@ -73,20 +73,18 @@ addEventListener('keydown', (e) => {
 });
 matchMedia('(min-width: 1000px)').addEventListener('change', () => menu(false));
 
-/* ---------- Carrosséis (obras e depoimentos) ---------- */
+/* ---------- Carrosséis das obras ---------- */
 const semMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 $$<HTMLElement>('[data-carrossel]').forEach((c) => {
   const trilho = $<HTMLElement>('[data-trilho]', c)!;
   const conta = $<HTMLElement>('[data-conta]', c)!;
   const setas = $$<HTMLButtonElement>('[data-passo]', c);
   const itens = [...trilho.children] as HTMLElement[];
-  const ajustaAltura = 'altura' in c.dataset;
   let atual = 0;
   const pintar = () => {
     conta.textContent = `${atual + 1}/${itens.length}`;
     setas.forEach((s) => (s.disabled = s.dataset.passo === '1' ? atual === itens.length - 1 : atual === 0));
     itens.forEach((it, i) => (it.inert = i !== atual));
-    if (ajustaAltura) trilho.style.height = `${itens[atual].offsetHeight}px`;
   };
   setas.forEach((s) =>
     s.addEventListener('click', () => {
@@ -105,8 +103,59 @@ $$<HTMLElement>('[data-carrossel]').forEach((c) => {
     },
     { passive: true },
   );
-  if (ajustaAltura) new ResizeObserver(pintar).observe(itens[0]);
   pintar();
+});
+
+/* ---------- Depoimentos: um por vez, sem área de rolagem ----------
+   Muda pelas setas ou arrastando o dedo; a altura acompanha a fala aberta. */
+$$<HTMLElement>('[data-depoimentos]').forEach((c) => {
+  const janela = $<HTMLElement>('[data-janela]', c)!;
+  const pista = $<HTMLElement>('[data-pista]', c)!;
+  const conta = $<HTMLElement>('[data-conta]', c)!;
+  const setas = $$<HTMLButtonElement>('[data-passo]', c);
+  const itens = [...pista.children] as HTMLElement[];
+  const ultimo = itens.length - 1;
+  let atual = 0;
+  const medir = () => (janela.style.height = `${itens[atual].offsetHeight}px`);
+  const ir = (i: number) => {
+    atual = Math.max(0, Math.min(ultimo, i));
+    pista.style.setProperty('--i', String(atual));
+    pista.style.setProperty('--arrasto', '0px');
+    conta.textContent = `${atual + 1}/${itens.length}`;
+    setas.forEach((s) => (s.disabled = s.dataset.passo === '1' ? atual === ultimo : atual === 0));
+    itens.forEach((it, j) => (it.inert = j !== atual));
+    medir();
+  };
+  setas.forEach((s) => s.addEventListener('click', () => ir(atual + Number(s.dataset.passo))));
+
+  let inicio: { id: number; x: number; y: number } | undefined;
+  let dx = 0;
+  const soltar = (vale: boolean) => {
+    if (!inicio) return;
+    inicio = undefined;
+    pista.classList.remove('arrastando');
+    ir(vale && Math.abs(dx) > 48 ? atual - Math.sign(dx) : atual);
+    dx = 0;
+  };
+  pista.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    inicio = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    dx = 0;
+  });
+  pista.addEventListener('pointermove', (e) => {
+    if (!inicio || e.pointerId !== inicio.id) return;
+    const x = e.clientX - inicio.x;
+    if (!dx && (Math.abs(x) < 10 || Math.abs(x) < Math.abs(e.clientY - inicio.y))) return;
+    const naPonta = (atual === 0 && x > 0) || (atual === ultimo && x < 0);
+    dx = x;
+    pista.classList.add('arrastando');
+    pista.style.setProperty('--arrasto', `${(naPonta ? x * 0.25 : x).toFixed(1)}px`);
+  });
+  pista.addEventListener('pointerup', () => soltar(true));
+  pista.addEventListener('pointercancel', () => soltar(false));
+  const olho = new ResizeObserver(medir);
+  itens.forEach((it) => olho.observe(it));
+  ir(0);
 });
 
 /* ---------- Letreiro de fotos: desacelera com o cursor em cima ---------- */
@@ -190,7 +239,12 @@ $$<HTMLButtonElement>('[data-ler]').forEach((b) => {
   };
   b.hidden = false;
   mostrar(false);
-  b.addEventListener('click', () => mostrar(resto.hidden));
+  b.addEventListener('click', () => {
+    mostrar(resto.hidden);
+    // Ao recolher um texto longo, volta ao começo do depoimento
+    const alto = b.closest('figure')!.getBoundingClientRect().top;
+    if (resto.hidden && alto < 0) scrollTo({ top: scrollY + alto - 96, behavior: 'instant' });
+  });
 });
 
 /* ---------- Sócios: um card aberto por vez (desktop) ---------- */

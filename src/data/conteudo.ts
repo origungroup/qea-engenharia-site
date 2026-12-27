@@ -132,31 +132,14 @@ export const socios = [
 ];
 
 /** Falas literais. Só foram ajustados, com aprovação, um erro na do Giovanni Vespe e as abreviações na do Edson Arnaud. */
-export const clientes = [
+interface Depoimento { nome: string; detalhe?: string; foto: string; fala: string[] }
+/** Carrossel de cima */
+export const depoimentos: Depoimento[] = [
   {
     nome: 'Edson Arnaud',
     foto: 'edson-arnaud',
-    fala: 'Precisei de uma empresa pra executar uma grande reforma na minha casa, e fui indicado a QEA Engenharia, foi a melhor indicação que pude receber, eles realizaram tudo que eu e minha esposa pedimos, com todos os detalhes e ideias boas também. O comprometimento dessa empresa realmente fez a diferença, estamos muito felizes com resultado.',
+    fala: ['Precisei de uma empresa pra executar uma grande reforma na minha casa, e fui indicado a QEA Engenharia, foi a melhor indicação que pude receber, eles realizaram tudo que eu e minha esposa pedimos, com todos os detalhes e ideias boas também. O comprometimento dessa empresa realmente fez a diferença, estamos muito felizes com resultado.'],
   },
-  {
-    nome: 'Aline Coutinho',
-    foto: 'aline-coutinho',
-    fala: 'Minhas expectativas têm sido superadas a cada etapa. O compromisso e profissionalismo da equipe QEA têm tornado real a realização de um sonho. Isso faz toda a diferença no atendimento. Só tenho a agradecer!',
-  },
-  {
-    nome: 'Pérola Esmalteria',
-    foto: 'perola-esmalteria',
-    fala: 'Transformaram nossas ideias em realidade com cuidado, excelência e total suporte. Cumpriram todos os prazos e acompanharam cada fase de perto. O resultado superou minhas expectativas. Ficou exatamente como sonhei! Recomendo de olhos fechados.',
-  },
-  {
-    nome: 'Luiz e Roberta',
-    detalhe: 'Unhas Cariocas, Bossa Nova Mall',
-    foto: 'unhas-cariocas',
-    fala: 'Contratamos a QeA Engenharia em 2025, para toda a obra de nossa loja, uma esmalteria, no shopping Bossa Nova Mall. Não nos arrependemos. Além de entregarem um serviço de alta qualidade, nos deram todo o suporte, antes, durante e até após o encerramento da obra. Só temos a agradecer ao Alexander e ao Matheus, os responsáveis pela empresa. Recomendamos muito!',
-  },
-];
-
-export const arquitetos = [
   {
     nome: 'Patricia Braga',
     detalhe: 'arquiteta',
@@ -191,6 +174,26 @@ export const arquitetos = [
       'Para mim, como arquiteta, é muito importante saber que o projeto que foi pensado e detalhado será respeitado na obra e quando surgem desafios, existe conhecimento técnico e disposição para encontrar as melhores soluções.',
       'É uma parceria que me traz segurança e tranquilidade. E acredito que isso diz muito sobre uma equipe de obra em que não é simplesmente executar, é ter responsabilidade pelo resultado. Obrigada por serem parceiros!',
     ],
+  },
+];
+
+/** Lista de baixo */
+export const outrosDepoimentos: Depoimento[] = [
+  {
+    nome: 'Aline Coutinho',
+    foto: 'aline-coutinho',
+    fala: ['Minhas expectativas têm sido superadas a cada etapa. O compromisso e profissionalismo da equipe QEA têm tornado real a realização de um sonho. Isso faz toda a diferença no atendimento. Só tenho a agradecer!'],
+  },
+  {
+    nome: 'Pérola Esmalteria',
+    foto: 'perola-esmalteria',
+    fala: ['Transformaram nossas ideias em realidade com cuidado, excelência e total suporte. Cumpriram todos os prazos e acompanharam cada fase de perto. O resultado superou minhas expectativas. Ficou exatamente como sonhei! Recomendo de olhos fechados.'],
+  },
+  {
+    nome: 'Luiz e Roberta',
+    detalhe: 'Unhas Cariocas, Bossa Nova Mall',
+    foto: 'unhas-cariocas',
+    fala: ['Contratamos a QeA Engenharia em 2025, para toda a obra de nossa loja, uma esmalteria, no shopping Bossa Nova Mall. Não nos arrependemos. Além de entregarem um serviço de alta qualidade, nos deram todo o suporte, antes, durante e até após o encerramento da obra. Só temos a agradecer ao Alexander e ao Matheus, os responsáveis pela empresa. Recomendamos muito!'],
   },
 ];
 

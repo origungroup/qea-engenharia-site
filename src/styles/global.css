@@ -32,9 +32,11 @@
 @font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); font-weight: 300 500; size-adjust: 110.5%; ascent-override: 86%; descent-override: 22%; line-gap-override: 0%; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cabecalho) + 12px); -webkit-text-size-adjust: 100%; }
+/* A página nunca rola para o lado; toque duplo não amplia (pinça continua funcionando) */
+html { overflow-x: hidden; touch-action: manipulation; scroll-behavior: smooth; scroll-padding-top: calc(var(--cabecalho) + 12px); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--creme);
   color: var(--corpo);
   font: 400 1rem/1.75 var(--texto);
@@ -45,6 +47,7 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul { list-style: none; }
 a { color: inherit; }
+a, button, summary { touch-action: manipulation; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ouro); outline-offset: 4px; }
 .escuro :focus-visible { outline-color: var(--ouro-claro); }
@@ -68,33 +71,36 @@ h1 em, h2 em { font-style: italic; color: var(--ouro); white-space: nowrap; }
 .sub { max-width: 58ch; margin-top: 1.25rem; font-size: clamp(1rem, 1.2vw, 1.0625rem); text-wrap: pretty; }
 .fecho { margin-top: clamp(44px, 5vw, 72px); }
 
-/* Botão de orçamento */
+/* Botão de orçamento: azul da marca em fundo claro, cinza claro em fundo escuro */
 .btn {
   --alto: 60px; --bola: 40px; --cheio: 15;
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: space-between; gap: 30px;
   height: var(--alto); padding: 0 calc((var(--alto) - var(--bola)) / 2 + 2px) 0 26px; border-radius: 99px;
-  background: var(--cinza); color: var(--navy-fundo);
-  font-weight: 500; font-size: 1rem; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  background: var(--navy); color: var(--creme); transition: color 0.3s ease 0.05s;
+  font-weight: 500; font-size: min(1rem, 5vw); line-height: 1.2; text-decoration: none; white-space: nowrap;
 }
-.btn i { position: relative; flex: none; display: grid; place-items: center; width: var(--bola); height: var(--bola); }
+.btn i { position: relative; flex: none; display: grid; place-items: center; width: var(--bola); height: var(--bola); color: var(--navy-fundo); }
 .btn i::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: var(--ouro-claro); transition: transform 0.95s var(--mola); }
 .btn svg { width: 45%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-45deg); transition: transform 0.95s var(--mola); }
+.escuro .btn { background: var(--cinza); color: var(--navy-fundo); }
+.btn:is(:focus-visible, :active) { color: var(--navy-fundo); }
 .btn:is(:focus-visible, :active) i::before { transform: scale(var(--cheio)); }
 .btn:is(:focus-visible, :active) svg { transform: none; }
 @media (hover: hover) {
+  .btn:hover { color: var(--navy-fundo); }
   .btn:hover i::before { transform: scale(var(--cheio)); }
   .btn:hover svg { transform: none; }
 }
 
 /* Botão de vidro, sobre foto */
-.btn--vidro { border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; transition: color 0.25s ease; }
-.btn--vidro i { margin-right: -1px; }
+.escuro .btn--vidro { border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; transition: color 0.25s ease; }
+.btn--vidro i { margin-right: -1px; color: inherit; }
 .btn--vidro i::before { background: rgb(255 255 255 / 0.24); transition: transform 0.95s var(--mola), background-color 0.3s ease; }
-.btn--vidro:is(:focus-visible, :active) { color: var(--navy-fundo); }
+.escuro .btn--vidro:is(:focus-visible, :active) { color: var(--navy-fundo); }
 .btn--vidro:is(:focus-visible, :active) i::before { background: var(--creme); }
 @media (hover: hover) {
-  .btn--vidro:hover { color: var(--navy-fundo); }
+  .escuro .btn--vidro:hover { color: var(--navy-fundo); }
   .btn--vidro:hover i::before { background: var(--creme); }
 }
 @media (max-width: 359px) { .btn { gap: 14px; padding-left: 20px; } }
@@ -145,9 +151,9 @@ button.foto:focus-visible::after, button.foto:focus-visible .ver { opacity: 1; }
 .seta svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 .seta:hover { color: var(--ouro); }
 .seta[disabled] { opacity: 0.3; cursor: default; color: var(--navy); }
-.conta { font: 400 0.8125rem/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--grafite); min-width: 3.2em; text-align: center; }
+.conta { font: 400 min(0.8125rem, 4vw)/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--grafite); min-width: 3.2em; text-align: center; }
 
-.trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.trilho { display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .trilho::-webkit-scrollbar { display: none; }
 .trilho > * { flex: 0 0 100%; scroll-snap-align: start; }
 
