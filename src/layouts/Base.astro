@@ -81,6 +81,14 @@ const dados = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* Liga as animações de entrada. Se o script principal falhar, tudo aparece em 3 s. */}
+    <script is:inline>
+      (function (h) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+        h.classList.add('anima');
+        setTimeout(function () { 'pronto' in h.dataset || h.classList.remove('anima'); }, 3000);
+      })(document.documentElement);
+    </script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(dados)} />
     {/* Medição e repasse de campanha da Pilon entram aqui, antes de publicar. */}
   </head>

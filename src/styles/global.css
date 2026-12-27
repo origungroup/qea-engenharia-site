@@ -143,7 +143,7 @@ button.foto:focus-visible::after, button.foto:focus-visible .ver { opacity: 1; }
 
 /* Parallax: a moldura fica parada e a foto, mais alta que ela, desliza por dentro (main.ts) */
 [data-parallax] { overflow: hidden; }
-[data-parallax] > img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; max-width: none; object-fit: cover; }
+[data-parallax] > img { position: absolute; left: 0; top: -18%; width: 100%; height: 136%; max-width: none; object-fit: cover; }
 .credito { font-size: 0.8125rem; line-height: 1.5; color: var(--grafite); }
 
 /* Setas */
@@ -160,6 +160,11 @@ button.foto:focus-visible::after, button.foto:focus-visible .ver { opacity: 1; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pular { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--navy); color: var(--creme); padding: 12px 18px; }
 .pular:focus { top: 12px; }
+
+/* Entrada do conteúdo (aparecer.ts). Só vale com .anima, que o <head> liga quando há JavaScript e movimento */
+.anima [data-espera], .anima:not([data-pronto]) .hero :is(.chapeu, h1, .linha, .selo, .btn, .bandeja) { opacity: 0; }
+.anima [data-espera='foto'], .anima:not([data-pronto]) .hero .quadro { opacity: 1; clip-path: inset(100% 0 0 0); }
+@media print { .anima [data-espera] { opacity: 1; clip-path: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

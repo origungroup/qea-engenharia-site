@@ -16,7 +16,7 @@ if (origem.length) {
    A foto anda um pouco mais devagar que a página, dentro da moldura fixa. */
 const topo = $('[data-topo]')!;
 const parado = matchMedia('(prefers-reduced-motion: reduce)');
-const CURSO = 0.12; // sobra da foto em cada lado; igual ao CSS de [data-parallax]
+const CURSO = 0.18; // sobra da foto em cada lado; igual ao CSS de [data-parallax]
 const naTela = new Set<HTMLElement>();
 let pedido = 0;
 const rolar = () => {

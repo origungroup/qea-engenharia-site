@@ -30,7 +30,7 @@ const total = dois(socios.length);
                 </div>
               </div>
             </div>
-            <div class="retrato" data-parallax data-curso="0.05"><Image src={fotoPessoa(s.foto)} alt={`${s.nome}, ${s.cargo.toLowerCase().replace('qea', 'QEA')}`} widths={[420, 640, 1000]} sizes="(min-width: 900px) 660px, 100vw" format="webp" quality={78} /></div>
+            <div class="retrato" data-parallax data-curso="0.09"><Image src={fotoPessoa(s.foto)} alt={`${s.nome}, ${s.cargo.toLowerCase().replace('qea', 'QEA')}`} widths={[420, 640, 1000]} sizes="(min-width: 900px) 660px, 100vw" format="webp" quality={78} /></div>
             <button type="button" class="tira" data-tira>
               <span class="num" aria-hidden="true">{dois(i + 1)}</span>
               <span class="oculto">Conhecer </span>
@@ -48,7 +48,7 @@ const total = dois(socios.length);
   .cartoes { position: relative; display: grid; gap: 16px; }
   .cartao { position: relative; display: flex; flex-direction: column-reverse; overflow: hidden; border-radius: 24px; background: var(--creme); }
   .retrato { position: relative; aspect-ratio: 1 / 1.05; }
-  .retrato > :global(img) { top: -5%; height: 110%; }
+  .retrato > :global(img) { top: -9%; height: 118%; }
   .painel { color: var(--corpo); outline: 0; }
   .miolo { display: flex; flex-direction: column; padding: 28px 24px 26px; }
   .topo { order: 1; display: flex; justify-content: space-between; gap: 16px; font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }

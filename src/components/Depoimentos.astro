@@ -16,7 +16,7 @@ import Rotulo from './Rotulo.astro';
         <div class="pista" data-pista>
           {depoimentos.map((d, i) => (
             <figure>
-              <div class="foto" data-parallax data-curso="0.05"><Image src={fotoPessoa(d.foto)} alt={d.nome} widths={[320, 500]} sizes="(min-width: 760px) 340px, 128px" format="webp" quality={80} /></div>
+              <div class="foto" data-parallax data-curso="0.08"><Image src={fotoPessoa(d.foto)} alt={d.nome} widths={[320, 500]} sizes="(min-width: 760px) 340px, 128px" format="webp" quality={80} /></div>
               <div>
                 <blockquote>
                   <p>“{d.fala[0]}{d.fala.length === 1 && '”'}</p>
@@ -63,7 +63,7 @@ import Rotulo from './Rotulo.astro';
   .pista.arrastando { transition: none; }
   figure { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .foto { width: 128px; aspect-ratio: 1; }
-  .foto > :global(img) { top: -5%; height: 110%; } /* curso curto: não corta o rosto */
+  .foto > :global(img) { top: -8%; height: 116%; } /* curso curto: não corta o rosto */
   .destaques blockquote { font: 500 clamp(1.5rem, 2.75vw, 2.375rem)/1.24 var(--serifa); font-variant-numeric: lining-nums; color: var(--navy); letter-spacing: -0.005em; text-wrap: pretty; overflow-wrap: break-word; }
   .resto { margin-top: 0.9em; font-size: 1.3125rem; line-height: 1.42; letter-spacing: 0; color: var(--grafite); }
   blockquote p + p { margin-top: 0.8em; }
@@ -72,6 +72,7 @@ import Rotulo from './Rotulo.astro';
   .elo + figcaption { margin-top: 12px; }
   strong { display: block; font-weight: 500; color: var(--navy); }
   span { font-size: 0.9375rem; }
+  .quem span, figcaption span { display: block; }
   .passos { display: flex; align-items: center; margin: 20px 0 0 -9px; }
 
   .outros { display: grid; gap: 48px; margin-top: clamp(64px, 7vw, 104px); }

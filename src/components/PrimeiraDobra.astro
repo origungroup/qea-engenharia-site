@@ -79,7 +79,7 @@ import Orcamento from './Orcamento.astro';
     .alto, .esq { position: relative; width: fit-content; }
     .alto::before, .esq::before { content: ''; position: absolute; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgb(20 14 9 / 0.6) 0, rgb(20 14 9 / 0.52) 55%, rgb(20 14 9 / 0) 100%); }
     .alto::before { inset: 20% -16% -34% -22%; }
-    .esq::before { inset: -26% -14% -12% -24%; }
+    .esq::before { inset: -26% -14% -12% -24%; background: radial-gradient(closest-side, rgb(20 14 9 / 0.68) 0, rgb(20 14 9 / 0.62) 58%, rgb(20 14 9 / 0) 100%); }
     .chapeu { font-size: 0.75rem; gap: 10px; }
     h1 { max-width: 11.6em; margin-top: 20px; font-size: clamp(2.125rem, min(4.335vw, 8.84svh), 4.675rem); }
     .bandeja { align-self: flex-end; }
@@ -87,7 +87,7 @@ import Orcamento from './Orcamento.astro';
     /* O crédito fica na altura do chapéu, no canto oposto */
     .selo { position: absolute; top: clamp(36px, 6svh, 58px); right: var(--m); margin: 0; font-size: 0.8125rem; }
   }
-  @media (min-width: 760px) and (max-width: 1379px) { .esq::before { inset: -40% -22% -20% -34%; background: radial-gradient(closest-side, rgb(20 14 9 / 0.76) 0, rgb(20 14 9 / 0.68) 50%, rgb(20 14 9 / 0) 100%); } }
+  @media (min-width: 760px) and (max-width: 1379px) { .esq::before { inset: -40% -22% -20% -34%; background: radial-gradient(closest-side, rgb(20 14 9 / 0.8) 0, rgb(20 14 9 / 0.75) 56%, rgb(20 14 9 / 0) 100%); } }
   @media (min-width: 1230px) {
     .base { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 28px; }
     .esq { flex: none; }
