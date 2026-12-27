@@ -3,31 +3,101 @@ import { Image } from 'astro:assets';
 import { fotoPessoa } from '../data/fotos';
 import { socios } from '../data/conteudo';
 import Rotulo from './Rotulo.astro';
+
+const dois = (n: number) => String(n).padStart(2, '0');
+const total = dois(socios.length);
 ---
-<section id="socios" class="secao tom">
+<section id="socios" class="secao escuro">
   <div class="faixa">
     <Rotulo>Sócios</Rotulo>
     <h2>Quem está <em>por trás</em> da QEA</h2>
     <p class="sub">Dois engenheiros civis, sócios, com papéis definidos: um cuida do cliente, o outro da obra.</p>
-    <div class="dupla">
-      {socios.map((s) => (
-        <article>
-          <div class="foto" data-parallax><Image src={fotoPessoa(s.foto)} alt={`${s.nome}, ${s.cargo.toLowerCase().replace('qea', 'QEA')}`} widths={[420, 640, 1000]} sizes="(min-width: 760px) 44vw, 90vw" format="webp" quality={78} /></div>
-          <h3>{s.nome}</h3>
-          <p class="cargo">{s.cargo}</p>
-          <p class="papel">{s.papel}</p>
-          {s.bio.map((b) => <p class="bio">{b}</p>)}
-        </article>
-      ))}
+    <div class="palco">
+      <div class="cartoes" data-socios>
+        {socios.map((s, i) => (
+          <article class:list={['cartao', i === 0 && 'aberto']} aria-labelledby={`socio-${i}`} data-socio data-nome={s.nome.split(' ')[0]}>
+            <div class="painel" tabindex="-1" data-painel>
+              <div class="miolo">
+                <div class="pe">
+                  <span class="linha"><i data-linha></i></span>
+                  <h3 id={`socio-${i}`}>{s.nome}</h3>
+                  <p class="cargo">{s.cargo}</p>
+                </div>
+                <p class="topo"><span>{s.area}</span><span class="conta-socio" aria-hidden="true">{dois(i + 1)} / {total}</span></p>
+                <div class="fala">
+                  <p class="papel">{s.papel}</p>
+                  {s.bio.map((b) => <p class="bio">{b}</p>)}
+                </div>
+              </div>
+            </div>
+            <div class="retrato" data-parallax data-curso="0.05"><Image src={fotoPessoa(s.foto)} alt={`${s.nome}, ${s.cargo.toLowerCase().replace('qea', 'QEA')}`} widths={[420, 640, 1000]} sizes="(min-width: 900px) 660px, 100vw" format="webp" quality={78} /></div>
+            <button type="button" class="tira" data-tira>
+              <span class="num" aria-hidden="true">{dois(i + 1)}</span>
+              <span class="oculto">Conhecer </span>
+              <span class="nome">{s.nome} <small>{s.area}</small></span>
+            </button>
+          </article>
+        ))}
+        <span class="guia" aria-hidden="true" data-guia><b data-guia-texto></b><i><svg viewBox="0 0 20 20"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" /></svg></i></span>
+      </div>
     </div>
   </div>
 </section>
 <style>
-  .dupla { display: grid; gap: 64px clamp(32px, 6vw, 88px); margin-top: clamp(44px, 5vw, 68px); }
-  .foto { aspect-ratio: 1 / 1; }
-  h3 { margin-top: 26px; font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.05; }
-  .cargo { margin-top: 6px; color: var(--grafite); font-weight: 500; font-size: 0.9375rem; }
-  .papel { margin-top: 18px; font: 500 1.4375rem/1.35 var(--serifa); color: var(--navy); text-wrap: pretty; }
-  .bio { margin-top: 14px; max-width: 62ch; text-wrap: pretty; }
-  @media (min-width: 760px) { .dupla { grid-template-columns: 1fr 1fr; } }
+  .palco { margin-top: clamp(40px, 5vw, 68px); container-type: inline-size; }
+  .cartoes { position: relative; display: grid; gap: 16px; }
+  .cartao { position: relative; display: flex; flex-direction: column-reverse; overflow: hidden; border-radius: 24px; background: var(--creme); }
+  .retrato { position: relative; aspect-ratio: 1 / 1.05; }
+  .retrato > :global(img) { top: -5%; height: 110%; }
+  .painel { color: var(--corpo); outline: 0; }
+  .miolo { display: flex; flex-direction: column; padding: 28px 24px 26px; }
+  .topo { order: 1; display: flex; justify-content: space-between; gap: 16px; font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+  .conta-socio { flex: none; font-weight: 400; color: #6b6459; }
+  .fala { order: 2; margin-block: 30px; }
+  .papel { font: 500 clamp(1.625rem, 2.6cqw, 2.125rem)/1.12 var(--serifa); letter-spacing: -0.012em; color: var(--navy); text-wrap: balance; }
+  .bio { margin-top: 14px; font-size: 0.9375rem; line-height: 1.65; text-wrap: pretty; }
+  .papel + .bio { margin-top: 20px; }
+  .pe { order: 3; }
+  .linha { display: block; height: 1px; margin-bottom: 20px; background: rgb(63 58 54 / 0.34); }
+  .linha i { display: block; height: 100%; background: var(--navy); transform: scaleX(0); transform-origin: left; }
+  .pe h3 { font-size: 1.75rem; line-height: 1.1; color: var(--navy); }
+  .cargo { margin-top: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--grafite); }
+  .tira, .guia { display: none; }
+
+  /* Tablet: texto e foto lado a lado, os dois sócios à vista */
+  @media (min-width: 620px) { .cartao { flex-direction: row; } .painel { flex: 58; } .miolo { height: 100%; } .retrato { flex: 42; aspect-ratio: auto; } .fala { margin-block: auto; padding-block: 28px; } }
+
+  /* Desktop: um card aberto; o outro vira uma faixa que se expande ao clicar */
+  @media (min-width: 900px) and (scripting: enabled) {
+    .cartoes { --tira: clamp(84px, 9cqw, 112px); --vao: 10px; --aberto: calc(100cqw - var(--tira) - var(--vao)); --texto-l: calc(var(--aberto) * 0.58); --abre: 0.9s cubic-bezier(0.16, 1, 0.3, 1); display: flex; gap: var(--vao); height: clamp(600px, 50cqw, 620px); }
+    .cartao { flex: none; flex-direction: row; width: var(--tira); border-radius: 28px; background: var(--navy-fundo); transition: width var(--abre); }
+    .cartao.aberto { width: var(--aberto); cursor: pointer; }
+    .painel { flex: none; width: 0; overflow: hidden; background: #2c3442; visibility: hidden; transition: width var(--abre), background-color 0.4s ease, visibility 0s 0.4s; }
+    .aberto .painel { width: var(--texto-l); background: var(--creme); visibility: visible; transition-delay: 0s; }
+    .miolo { width: var(--texto-l); height: 100%; padding: 36px clamp(28px, 3.2cqw, 40px) 34px; }
+    .fala { margin-block: auto; padding-block: 24px; }
+    .miolo > * { opacity: 0; filter: blur(10px); transition: opacity 0.16s ease, filter 0.16s ease; }
+    .aberto .miolo > * { opacity: 1; filter: none; transition-duration: 0.45s; transition-delay: 0.18s; }
+    .aberto .miolo > .fala { transition-delay: 0.24s; }
+    .aberto .miolo > .pe { transition-delay: 0.32s; }
+
+    .retrato { flex: 1; min-width: 0; aspect-ratio: auto; }
+    .retrato > :global(img) { filter: grayscale(1) brightness(0.55); transition: filter 0.6s ease; }
+    .aberto .retrato > :global(img) { filter: none; }
+
+    .tira { position: absolute; inset: 0; display: block; width: 100%; color: #fff; background: linear-gradient(to top, rgb(7 17 32 / 0.72), rgb(7 17 32 / 0) 62%); transition: opacity 0.4s ease 0.35s, visibility 0s; }
+    .aberto .tira { opacity: 0; visibility: hidden; transition: opacity 0.12s ease, visibility 0s 0.12s; }
+    .tira:focus-visible { outline-offset: -5px; border-radius: 28px; }
+    .num { position: absolute; top: 22px; left: 0; right: 0; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.08em; text-align: center; color: rgb(255 255 255 / 0.85); }
+    .nome { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; writing-mode: vertical-rl; rotate: 180deg; display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 1rem; line-height: 1.2; white-space: nowrap; }
+    .nome small { font-weight: 400; font-size: 0.8125rem; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.82); }
+    @media (hover: hover) { .cartao:not(.aberto):hover .retrato > :global(img) { filter: grayscale(1) brightness(0.72); } }
+
+    /* Pílula que acompanha o cursor sobre o card aberto */
+    .guia { position: absolute; z-index: 2; left: 0; top: 0; display: flex; align-items: center; gap: 14px; height: 42px; padding: 0 7px 0 18px; border-radius: 99px; background: var(--navy-fundo); color: var(--creme); box-shadow: 0 10px 24px rgb(7 17 32 / 0.22); font-size: 0.875rem; line-height: 1; white-space: nowrap; pointer-events: none; opacity: 0; filter: blur(6px); transition: opacity 0.25s ease, filter 0.25s ease; }
+    .guia.visivel { opacity: 1; filter: none; }
+    .guia b { font-weight: 500; }
+    .guia i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ouro-claro); color: var(--navy-fundo); }
+    .guia svg { width: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  }
 </style>

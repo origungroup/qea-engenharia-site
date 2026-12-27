@@ -43,24 +43,27 @@ export const numeros = [
 
 export const motivos = [
   {
-    titulo: 'Um engenheiro responde pela sua obra.',
+    icone: 'capacete',
+    titulo: 'Um engenheiro responde pela sua obra',
     texto:
-      'O Matheus, engenheiro civil e sócio, é o gestor das obras da QEA: coordena a execução e responde por ela. O atendimento é com o Alexander, também engenheiro e sócio. Você sabe com quem falar.',
+      'O Matheus, engenheiro civil e sócio, coordena a execução e responde por ela. O atendimento é com o Alexander, também engenheiro e sócio.',
   },
   {
-    titulo: 'Todas as etapas sob gestão.',
+    icone: 'etapas',
+    titulo: 'Todas as etapas sob gestão',
     texto:
-      'A QEA gerencia as etapas e os fornecedores da obra, como a marcenaria, e combina com o arquiteto o momento certo de cada fornecedor entrar na obra e fazer a medição.',
+      'A QEA gerencia as etapas e os fornecedores, como a marcenaria, e combina com o arquiteto o momento certo de cada um entrar na obra.',
   },
   {
-    titulo: 'Orçamento depois da visita técnica.',
+    icone: 'orcamento',
+    titulo: 'Orçamento depois da visita técnica',
     texto:
       'A QEA vai até o imóvel antes de orçar. O orçamento sai por escrito, explica como a obra vai funcionar e é apresentado em reunião.',
   },
   {
-    titulo: 'Você acompanha cada etapa.',
-    texto:
-      'Fotos, vídeos e relatório registram a obra do início ao fim.',
+    icone: 'registro',
+    titulo: 'Você acompanha cada etapa',
+    texto: 'Fotos, vídeos e relatório registram a obra do início ao fim.',
   },
 ];
 
@@ -107,6 +110,7 @@ export const socios = [
   {
     nome: 'Alexander Olsen',
     foto: 'alexander-olsen',
+    area: 'Comercial e atendimento',
     cargo: 'Engenheiro civil e sócio fundador da QEA',
     papel: 'Na QEA, cuida da área comercial e do atendimento ao cliente.',
     bio: [
@@ -117,6 +121,7 @@ export const socios = [
   {
     nome: 'Matheus Santos',
     foto: 'matheus-santos',
+    area: 'Gestão das obras',
     cargo: 'Engenheiro civil e sócio da QEA',
     papel: 'Na QEA, é o gestor das obras: coordena a execução e responde por ela.',
     bio: [

@@ -193,6 +193,87 @@ $$<HTMLButtonElement>('[data-ler]').forEach((b) => {
   b.addEventListener('click', () => mostrar(resto.hidden));
 });
 
+/* ---------- Sócios: um card aberto por vez (desktop) ---------- */
+$$<HTMLElement>('[data-socios]').forEach((grupo) => {
+  const largo = matchMedia('(min-width: 900px) and (scripting: enabled)');
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  const cartoes = $$<HTMLElement>('[data-socio]', grupo);
+  const guia = $<HTMLElement>('[data-guia]', grupo)!;
+  const guiaTexto = $('[data-guia-texto]', grupo)!;
+  const TEMPO = 18000; // leitura de cada apresentação antes da troca sozinha
+  let atual = 0;
+  let sozinho = !parado.matches; // para de vez quando a pessoa escolhe um card
+  let sobre = false;
+  let foco = false;
+  let aVista = false;
+  let relogio: Animation | undefined;
+
+  const seguinte = () => (atual + 1) % cartoes.length;
+  const ritmo = () => {
+    if (!relogio) return;
+    if (sozinho && largo.matches && aVista && !sobre && !foco && !document.hidden) relogio.play();
+    else relogio.pause();
+  };
+  const contar = () => {
+    relogio?.cancel();
+    relogio = undefined;
+    if (!sozinho) return;
+    relogio = $<HTMLElement>('[data-linha]', cartoes[atual])!.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], TEMPO);
+    relogio.onfinish = () => abrir(seguinte());
+    ritmo();
+  };
+  const abrir = (i: number) => {
+    atual = i;
+    cartoes.forEach((c, j) => c.classList.toggle('aberto', j === i));
+    guiaTexto.textContent = `Conhecer ${cartoes[seguinte()].dataset.nome}`;
+    contar();
+  };
+  const escolher = (i: number) => {
+    sozinho = false;
+    abrir(i);
+  };
+
+  cartoes.forEach((c, i) => {
+    $('[data-tira]', c)!.addEventListener('click', (e) => {
+      e.stopPropagation();
+      escolher(i);
+      $<HTMLElement>('[data-painel]', c)!.focus({ preventScroll: true });
+    });
+    c.addEventListener('click', () => {
+      if (!largo.matches || i !== atual || getSelection()?.toString()) return;
+      escolher(seguinte());
+    });
+  });
+
+  // Pílula: segue o cursor com um pequeno atraso e não sai do conjunto
+  let x = 0, y = 0, ax = 0, ay = 0, quadro = 0;
+  const seguir = () => {
+    const passo = parado.matches ? 1 : 0.16;
+    x += (ax - x) * passo;
+    y += (ay - y) * passo;
+    guia.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    quadro = Math.abs(ax - x) + Math.abs(ay - y) > 0.3 ? requestAnimationFrame(seguir) : 0;
+  };
+  grupo.addEventListener('pointermove', (e) => {
+    if (!largo.matches || !mouse.matches) return;
+    const r = grupo.getBoundingClientRect();
+    ax = Math.min(e.clientX - r.left + 16, r.width - guia.offsetWidth - 8);
+    ay = Math.min(e.clientY - r.top + 18, r.height - guia.offsetHeight - 8);
+    const noAberto = !!(e.target as Element).closest('.aberto');
+    if (noAberto && !guia.classList.contains('visivel')) [x, y] = [ax, ay];
+    guia.classList.toggle('visivel', noAberto);
+    quadro ||= requestAnimationFrame(seguir);
+  });
+  grupo.addEventListener('pointerenter', (e) => { sobre = e.pointerType === 'mouse'; ritmo(); });
+  grupo.addEventListener('pointerleave', () => { sobre = false; guia.classList.remove('visivel'); ritmo(); });
+  grupo.addEventListener('focusin', () => { foco = true; ritmo(); });
+  grupo.addEventListener('focusout', () => { foco = false; ritmo(); });
+  document.addEventListener('visibilitychange', ritmo);
+  largo.addEventListener('change', ritmo);
+  new IntersectionObserver(([e]) => { aVista = e.isIntersecting; ritmo(); }, { threshold: 0.5 }).observe(grupo);
+  abrir(0);
+});
+
 /* ---------- Galeria ---------- */
 type Foto = { s: string; g: string; w: number; h: number };
 type Obra = { nome: string; credito?: string; fotos: Foto[] };

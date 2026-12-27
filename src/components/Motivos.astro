@@ -1,53 +1,55 @@
 ---
-import { Image } from 'astro:assets';
-import { fotoObra } from '../data/fotos';
 import { motivos } from '../data/conteudo';
 import Orcamento from './Orcamento.astro';
 import Rotulo from './Rotulo.astro';
+
+/** Linha fina, no mesmo estilo das ilustrações dos serviços. */
+const icones: Record<string, string> = {
+  capacete: 'M3.5 17h17v1.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM5.5 17v-2.5a6.5 6.5 0 0 1 13 0V17M10 13V7.2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V13',
+  etapas: 'M4 6.5l1.3 1.3L7.8 5M4 12.5l1.3 1.3L7.8 11M4 18.5l1.3 1.3L7.8 17M11.5 6.5H20M11.5 12.5H20M11.5 18.5h5.5',
+  orcamento: 'M6 3.5h8.5L18.5 7.5V20.5H6zM14.5 3.5v4h4M9 12h6.5M9 15.5h6.5',
+  registro: 'M4.5 8h3l1.5-2.5h6L16.5 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 16.7a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+};
 ---
-<section id="por-que" class="motivos escuro">
-  <div class="fundo" data-parallax><Image src={fotoObra('bluma/05')} alt="" widths={[640, 1080, 1440, 1792]} sizes="100vw" format="webp" quality={74} /></div>
-  <div class="faixa">
+<section id="por-que" class="secao tom">
+  <div class="faixa motivos">
     <div class="abre">
       <Rotulo>Diferenciais</Rotulo>
       <h2>Por que <em>escolher</em> a QEA</h2>
-      <p class="sub">O que o cliente encontra numa obra da QEA, do orçamento à entrega.</p>
     </div>
     <ul>
       {motivos.map((m) => (
         <li>
+          <span class="marca" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icones[m.icone]} /></svg></span>
           <h3>{m.titulo}</h3>
           <p>{m.texto}</p>
         </li>
       ))}
     </ul>
-    <Orcamento />
+    <div class="acao"><Orcamento /></div>
   </div>
 </section>
 <style>
-  .motivos { position: relative; isolation: isolate; overflow: hidden; color: rgb(247 244 239 / 0.88); }
-  .fundo { position: absolute; z-index: -2; inset: 0 0 auto; height: 440px; }
-  .fundo :global(img) { object-position: 50% 22%; }
-  .motivos::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(13 27 46 / 0.3) 0, rgb(13 27 46 / 0.62) 200px, var(--navy) 440px); }
-  .faixa { padding-block: 190px var(--secao); }
-  h2 { font-size: clamp(2.75rem, 7vw, 6.25rem); line-height: 0.98; letter-spacing: -0.018em; }
-  ul { margin: 44px 0 40px; }
-  li { padding-block: 24px 28px; border-top: 1px solid var(--linha-clara); }
-  li h3 { font-size: 1.625rem; line-height: 1.14; }
-  li p { margin-top: 10px; text-wrap: pretty; }
+  .motivos { display: grid; }
+  ul { margin: 36px 0 40px; border-bottom: 1px solid var(--linha); }
+  li { display: grid; grid-template-columns: 50px 1fr; column-gap: 18px; padding-block: 24px 26px; border-top: 1px solid var(--linha); }
+  .marca { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: rgb(201 169 97 / 0.32); color: var(--navy); }
+  .marca svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { align-self: center; font-size: 1.5rem; line-height: 1.12; letter-spacing: -0.01em; }
+  li p { grid-column: 2; margin-top: 8px; font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+
   @media (min-width: 700px) {
-    .fundo { height: 100%; }
-    .fundo :global(img) { object-position: 50% 45%; }
-    .motivos::after { background: linear-gradient(to top, rgb(7 17 32 / 0.97) 0%, rgb(7 17 32 / 0.93) 50%, rgb(10 22 39 / 0.8) 68%, rgb(13 27 46 / 0.7) 84%, rgb(13 27 46 / 0.34) 100%); }
-    .faixa { padding-block: clamp(110px, 12vw, 180px) clamp(72px, 7vw, 104px); }
-    ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin: clamp(56px, 8vw, 116px) 0 56px; }
-    li { padding-block: 30px 36px; }
-    li h3 { font-size: clamp(1.625rem, 2vw, 1.8rem); }
-    li p { margin-top: 14px; max-width: 40ch; font-size: 0.9375rem; }
+    /* Círculo, título e texto lado a lado */
+    li { grid-template-columns: 50px 1fr 43%; column-gap: 24px; padding-block: 26px 30px; }
+    li p { grid-column: 3; margin-top: 3px; }
+    h3 { align-self: start; margin-top: 6px; font-size: clamp(1.5rem, 1.95vw, 1.75rem); }
   }
-  @media (min-width: 1100px) {
-    /* Uma linha só, contínua, sobre as quatro colunas */
-    ul { grid-template-columns: repeat(4, 1fr); column-gap: clamp(28px, 3vw, 44px); border-top: 1px solid rgb(247 244 239 / 0.38); }
-    li { border: 0; padding-bottom: 0; }
+  @media (min-width: 1000px) {
+    /* Título e botão à esquerda, lista à direita: 38% e 62% */
+    .motivos { grid-template: 'abre lista' auto 'acao lista' 1fr / 43fr 69.5fr; }
+    .abre { grid-area: abre; padding-right: 48px; }
+    .abre :global(.rotulo) { margin-bottom: 36px; }
+    .acao { grid-area: acao; margin-top: 32px; }
+    ul { grid-area: lista; margin: 0; }
   }
 </style>
