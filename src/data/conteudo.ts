@@ -126,12 +126,12 @@ export const socios = [
   },
 ];
 
-/** Falas literais: não corrigir. */
+/** Falas literais. Só foram ajustados, com aprovação, um erro na do Giovanni Vespe e as abreviações na do Edson Arnaud. */
 export const clientes = [
   {
     nome: 'Edson Arnaud',
     foto: 'edson-arnaud',
-    fala: 'Precisei de uma empresa pra executar uma grande reforma na minha casa, e fui indicado a QEA Engenharia, foi a melhor indicação q pude receber, eles realizaram tudo que eu e minha esposa pedimos, com todos os detalhes e ideias boas tbm. O comprometimento dessa empresa realmente fez a diferença, estamos muito felizes com resultado.',
+    fala: 'Precisei de uma empresa pra executar uma grande reforma na minha casa, e fui indicado a QEA Engenharia, foi a melhor indicação que pude receber, eles realizaram tudo que eu e minha esposa pedimos, com todos os detalhes e ideias boas também. O comprometimento dessa empresa realmente fez a diferença, estamos muito felizes com resultado.',
   },
   {
     nome: 'Aline Coutinho',
@@ -167,10 +167,10 @@ export const arquitetos = [
   {
     nome: 'Giovanni Vespe',
     detalhe: 'arquiteto',
-    foto: 'giovanni-vespe', // PROVISÓRIA: trocar pela original antes de publicar
+    foto: 'giovanni-vespe',
     fala: [
       'Para nós, do escritório de arquitetura Giovanni Vespe, a parceria com a QeA representa a segurança de contar com uma equipe comprometida com a excelência em cada etapa da obra.',
-      'A atenção e a disponibilidade e a na busca por soluções fazem da QeA uma parceira fundamental para transformar o projeto em realidade, sempre com sensibilidade para compreender os desafios e disposição para solucioná-los de forma cuidadosa.',
+      'A atenção, a disponibilidade e a busca por soluções fazem da QeA uma parceira fundamental para transformar o projeto em realidade, sempre com sensibilidade para compreender os desafios e disposição para solucioná-los de forma cuidadosa.',
       'A presença próxima dos dois engenheiros, Matheus e Alexander, é um grande diferencial. O acompanhamento técnico e o olhar atento aos detalhes garantem maior precisão na execução e contribuem para preservar a essência e a qualidade.',
       'Também destacamos o comprometimento de toda a equipe de prestadores, que atua de maneira integrada, responsável e alinhada aos mesmos valores de qualidade.',
       'É uma parceria pautada pela confiança, pelo diálogo e pelo respeito ao projeto, valores que consideramos essenciais para alcançar bons resultados!',
@@ -179,7 +179,7 @@ export const arquitetos = [
   {
     nome: 'Jessica Perez',
     detalhe: 'arquiteta',
-    foto: 'jessica-perez', // PROVISÓRIA: trocar pela original antes de publicar
+    foto: 'jessica-perez',
     fala: [
       'Uma das coisas que mais valorizo em uma parceria de obra é poder confiar em quem está do outro lado executando o projeto.',
       'É exatamente isso que encontrei na QeA. Uma equipe técnica, dedicada e muito responsável, que tem cuidado não só com a execução, mas com a qualidade daquilo que está sendo entregue.',

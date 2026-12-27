@@ -34,7 +34,7 @@ import Rotulo from './Rotulo.astro';
       {arquitetos.map((a, i) => (
         <li>
           <div class="quem">
-            <div class="rosto" data-parallax><Image src={fotoPessoa(a.foto)} alt={a.nome} width={168} height={168} format="webp" quality={80} /></div>
+            <div class="rosto" data-parallax data-curso="0.04"><Image src={fotoPessoa(a.foto)} alt={a.nome} width={168} height={168} format="webp" quality={80} /></div>
             <p><strong>{a.nome}</strong><span>{a.detalhe}</span></p>
           </div>
           <blockquote>
@@ -66,6 +66,7 @@ import Rotulo from './Rotulo.astro';
   .arquitetos li { border-top: 1px solid var(--linha); padding-top: 24px; }
   .quem { display: flex; align-items: center; gap: 16px; }
   .rosto { position: relative; flex: none; width: 84px; height: 84px; }
+  .rosto > :global(img) { top: -4%; height: 108%; } /* curso curto: não corta o rosto */
   .quem p { line-height: 1.45; }
   .arquitetos blockquote { margin-top: 20px; font: 500 1.3125rem/1.42 var(--serifa); font-variant-numeric: lining-nums; color: var(--grafite); }
   .arquitetos blockquote p + p, .resto { margin-top: 0.8em; }

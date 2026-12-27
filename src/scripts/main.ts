@@ -27,7 +27,7 @@ const rolar = () => {
   const medidas = [...naTela].map((m) => [m, m.getBoundingClientRect()] as const);
   for (const [m, r] of medidas) {
     const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - alto / 2) / ((alto + r.height) / 2)));
-    (m.firstElementChild as HTMLElement).style.transform = `translate3d(0, ${(-p * CURSO * r.height).toFixed(2)}px, 0)`;
+    (m.firstElementChild as HTMLElement).style.transform = `translate3d(0, ${(-p * Number(m.dataset.curso ?? CURSO) * r.height).toFixed(2)}px, 0)`;
   }
 };
 const pedir = () => (pedido ||= requestAnimationFrame(rolar));

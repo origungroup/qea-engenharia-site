@@ -21,7 +21,7 @@ npm run preview  # confere o resultado, http://localhost:4322
 
 **Incluir a Cosmos:** criar `src/assets/obras/cosmos/` com as fotos (`01.jpg`, `02.jpg`…) e acrescentar um item no fim de `destaques`, em `src/data/obras.ts`. Bloco, ficha e galeria são montados sozinhos.
 
-**Trocar as fotos provisórias** (Giovanni Vespe e Jessica Perez): substituir os arquivos de mesmo nome em `src/assets/pessoas/`.
+**Trocar a foto de um depoimento**: substituir o arquivo de mesmo nome em `src/assets/pessoas/`.
 
 ## Prévia para o cliente
 
