@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import { fotoPessoa } from '../data/fotos';
+import { socios } from '../data/conteudo';
+---
+<section id="socios" class="secao tom">
+  <div class="faixa">
+    <h2>Quem está <em>por trás</em> da QEA</h2>
+    <p class="sub">Dois engenheiros civis, sócios, com papéis definidos: um cuida do cliente, o outro da obra.</p>
+    <div class="dupla">
+      {socios.map((s) => (
+        <article>
+          <div class="foto"><Image src={fotoPessoa(s.foto)} alt={`${s.nome}, ${s.cargo.toLowerCase().replace('qea', 'QEA')}`} widths={[420, 640, 1000]} sizes="(min-width: 760px) 44vw, 90vw" format="webp" quality={78} /></div>
+          <h3>{s.nome}</h3>
+          <p class="cargo">{s.cargo}</p>
+          <p class="papel">{s.papel}</p>
+          {s.bio.map((b) => <p class="bio">{b}</p>)}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .dupla { display: grid; gap: 64px clamp(32px, 6vw, 88px); margin-top: clamp(44px, 5vw, 68px); }
+  .foto { aspect-ratio: 1 / 1; }
+  h3 { margin-top: 26px; font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.05; }
+  .cargo { margin-top: 6px; color: var(--grafite); font-weight: 500; font-size: 0.9375rem; }
+  .papel { margin-top: 18px; font: 500 1.4375rem/1.35 var(--serifa); color: var(--navy); text-wrap: pretty; }
+  .bio { margin-top: 14px; max-width: 62ch; text-wrap: pretty; }
+  @media (min-width: 760px) { .dupla { grid-template-columns: 1fr 1fr; } }
+</style>

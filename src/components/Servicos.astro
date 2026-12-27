@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { fotoObra } from '../data/fotos';
+import { servicos } from '../data/conteudo';
+import Orcamento from './Orcamento.astro';
+---
+<section id="servicos" class="secao">
+  <div class="faixa">
+    <h2>Nossos <em>serviços</em></h2>
+    <p class="sub">A QEA executa e gerencia obras residenciais e comerciais no Rio de Janeiro e, com arquitetos parceiros, em São Paulo. O projeto é do arquiteto; a execução, a gestão dos fornecedores e a entrega são da QEA.</p>
+    <ul>
+      {servicos.map((s, i) => (
+        <li class:list={[i === 0 && 'destaque']}>
+          <figure>
+            <div class="foto"><Image src={fotoObra(s.foto)} alt={s.alt} widths={[480, 720, 1080, 1440]} sizes={i === 0 ? '(min-width: 900px) 62vw, 90vw' : '(min-width: 900px) 400px, 90vw'} format="webp" quality={74} style={`object-position:${s.foco}`} /></div>
+            {s.credito && <figcaption class="credito">{s.credito}</figcaption>}
+          </figure>
+          <div class="corpo">
+            <h3>{s.titulo}</h3>
+            <p>{s.texto}</p>
+            <Orcamento sobre={s.titulo} />
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="nota">Ainda não tem arquiteto? A QEA indica um arquiteto parceiro.</p>
+  </div>
+</section>
+<style>
+  ul { display: grid; gap: 60px 28px; margin-top: clamp(44px, 5vw, 68px); }
+  .foto { aspect-ratio: 4 / 3; }
+  figcaption { margin-top: 10px; }
+  .corpo { margin-top: 20px; }
+  h3 { font-size: clamp(1.75rem, 2.3vw, 2rem); line-height: 1.1; }
+  .corpo p { margin: 12px 0 24px; max-width: 46ch; text-wrap: pretty; }
+  .nota { margin-top: clamp(48px, 5vw, 68px); padding-top: 22px; border-top: 1px solid var(--linha); font: 500 1.375rem/1.35 var(--serifa); color: var(--navy); }
+  @media (min-width: 900px) {
+    ul { grid-template-columns: repeat(3, 1fr); }
+    li { display: grid; grid-template-rows: auto 1fr; }
+    li:not(.destaque) .foto { aspect-ratio: 5 / 5.4; }
+    li:not(.destaque) .corpo { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; }
+    .destaque { grid-column: 1 / -1; grid-template: auto / 7.6fr 4.4fr; gap: 56px; align-items: end; }
+    .destaque .foto { aspect-ratio: 16 / 10; }
+    .destaque .corpo { margin: 0 0 34px; }
+    .destaque h3 { font-size: clamp(2.25rem, 3.4vw, 2.875rem); line-height: 1.04; }
+    .destaque .corpo p { margin-block: 18px 30px; font-size: 1.0625rem; }
+  }
+</style>

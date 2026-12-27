@@ -1,0 +1,30 @@
+---
+import logo from '../assets/marca/logo-qea.svg?url';
+import { site } from '../data/site';
+const ano = Math.max(2026, new Date().getFullYear());
+---
+<footer>
+  <div class="faixa grade">
+    <img src={logo} width="366" height="325" alt="QEA Engenharia" loading="lazy" />
+    <address>
+      <a href={site.mapa} target="_blank" rel="noopener">{site.endereco}</a>
+      <p>{site.atendimento}</p>
+    </address>
+    <ul>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+    <p class="fim">QEA © {ano}</p>
+  </div>
+</footer>
+<style>
+  footer { padding-block: clamp(56px, 6vw, 88px) 32px; font-size: 0.9375rem; line-height: 1.65; color: var(--grafite); }
+  .grade { display: grid; gap: 32px; }
+  img { width: 112px; }
+  address { display: grid; gap: 16px; font-style: normal; max-width: 40ch; }
+  a { text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 1px; text-underline-offset: 5px; overflow-wrap: anywhere; }
+  a:hover { color: var(--navy); text-decoration-thickness: 2px; }
+  ul { display: grid; gap: 14px; align-content: start; }
+  .fim { padding-top: 24px; border-top: 1px solid var(--linha); font-size: 0.8125rem; }
+  @media (min-width: 860px) { .grade { grid-template-columns: 3fr 5fr 4fr; gap: 56px 48px; } img { width: 148px; } .fim { grid-column: 1 / -1; } }
+</style>

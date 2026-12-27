@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { fotoObra } from '../data/fotos';
+import { motivos } from '../data/conteudo';
+import Orcamento from './Orcamento.astro';
+---
+<section id="por-que" class="motivos escuro">
+  <Image src={fotoObra('bluma/05')} alt="" widths={[640, 1080, 1440, 1792]} sizes="100vw" format="webp" quality={74} />
+  <div class="faixa">
+    <div class="abre">
+      <h2>Por que <em>escolher</em> a QEA</h2>
+      <p class="sub">O que o cliente encontra numa obra da QEA, do orçamento à entrega.</p>
+    </div>
+    <ul>
+      {motivos.map((m) => (
+        <li>
+          <h3>{m.titulo}</h3>
+          <p>{m.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <Orcamento />
+  </div>
+</section>
+<style>
+  .motivos { position: relative; isolation: isolate; overflow: hidden; color: rgb(247 244 239 / 0.88); }
+  .motivos > :global(img) { position: absolute; z-index: -2; left: 0; top: 0; width: 100%; height: 440px; object-fit: cover; object-position: 50% 22%; }
+  .motivos::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(13 27 46 / 0.3) 0, rgb(13 27 46 / 0.62) 200px, var(--navy) 440px); }
+  .faixa { padding-block: 190px var(--secao); }
+  h2 { font-size: clamp(2.75rem, 7vw, 6.25rem); line-height: 0.98; letter-spacing: -0.018em; }
+  ul { margin: 44px 0 40px; }
+  li { padding-block: 24px 28px; border-top: 1px solid var(--linha-clara); }
+  li h3 { font-size: 1.625rem; line-height: 1.14; }
+  li p { margin-top: 10px; text-wrap: pretty; }
+  @media (min-width: 700px) {
+    .motivos > :global(img) { height: 100%; object-position: 50% 45%; }
+    .motivos::after { background: linear-gradient(to top, rgb(7 17 32 / 0.97) 0%, rgb(7 17 32 / 0.93) 50%, rgb(10 22 39 / 0.8) 68%, rgb(13 27 46 / 0.7) 84%, rgb(13 27 46 / 0.34) 100%); }
+    .faixa { padding-block: clamp(110px, 12vw, 180px) clamp(72px, 7vw, 104px); }
+    ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin: clamp(56px, 8vw, 116px) 0 56px; }
+    li { padding-block: 30px 36px; }
+    li h3 { font-size: clamp(1.625rem, 2vw, 1.8rem); }
+    li p { margin-top: 14px; max-width: 40ch; font-size: 0.9375rem; }
+  }
+  @media (min-width: 1100px) {
+    /* Uma linha só, contínua, sobre as quatro colunas */
+    ul { grid-template-columns: repeat(4, 1fr); column-gap: clamp(28px, 3vw, 44px); border-top: 1px solid rgb(247 244 239 / 0.38); }
+    li { border: 0; padding-bottom: 0; }
+  }
+</style>

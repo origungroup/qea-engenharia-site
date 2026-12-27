@@ -1,0 +1,87 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import serifa from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import italica from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2?url';
+import sans from '@fontsource/montserrat/files/montserrat-latin-400-normal.woff2?url';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { fotoObra } from '../data/fotos';
+import { perguntas } from '../data/conteudo';
+import { site } from '../data/site';
+
+// Enquanto for prévia, o Google não indexa. Na publicação: PUBLIC_PUBLICADO=sim
+const publicado = import.meta.env.PUBLIC_PUBLICADO === 'sim';
+const social = await getImage({ src: fotoObra('art-life/05'), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const imagem = new URL(social.src, site.url).href;
+
+const dados = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'GeneralContractor',
+      '@id': `${site.url}/#empresa`,
+      name: site.nome,
+      description: site.descricao,
+      url: `${site.url}/`,
+      logo: `${site.url}/logo-qea.png`,
+      image: imagem,
+      email: site.email,
+      sameAs: [site.instagram],
+      hasMap: site.mapa,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Av. Ayrton Senna, 2150, bloco F, sala 205, Barra da Tijuca',
+        addressLocality: 'Rio de Janeiro',
+        addressRegion: 'RJ',
+        postalCode: '22775-900',
+        addressCountry: 'BR',
+      },
+      areaServed: [
+        { '@type': 'Place', name: 'Zona Sul, Rio de Janeiro' },
+        { '@type': 'Place', name: 'Barra da Tijuca, Rio de Janeiro' },
+        { '@type': 'Place', name: 'Recreio, Rio de Janeiro' },
+        { '@type': 'City', name: 'São Paulo' },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${site.url}/#perguntas`,
+      mainEntity: perguntas.map(({ p, r }) => ({ '@type': 'Question', name: p, acceptedAnswer: { '@type': 'Answer', text: r } })),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.titulo}</title>
+    <meta name="description" content={site.descricao} />
+    {!publicado && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={`${site.url}/`} />
+    <link rel="preload" href={serifa} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={italica} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
+    <meta name="theme-color" content="#f7f4ef" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={site.titulo} />
+    <meta property="og:description" content={site.descricao} />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(dados)} />
+    {/* Medição e repasse de campanha da Pilon entram aqui, antes de publicar. */}
+  </head>
+  <body><slot /></body>
+</html>

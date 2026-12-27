@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-previa/
+.astro/
+.claude/
+.env
+
+# Material de referência, não faz parte do site
+referencia/

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import PrimeiraDobra from '../components/PrimeiraDobra.astro';
+import Obras from '../components/Obras.astro';
+import Motivos from '../components/Motivos.astro';
+import Servicos from '../components/Servicos.astro';
+import Socios from '../components/Socios.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Perguntas from '../components/Perguntas.astro';
+import Chamada from '../components/Chamada.astro';
+import Rodape from '../components/Rodape.astro';
+import Galeria from '../components/Galeria.astro';
+---
+<Base>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <Cabecalho />
+  <main id="conteudo">
+    <PrimeiraDobra />
+    <Obras />
+    <Motivos />
+    <Servicos />
+    <Socios />
+    <Depoimentos />
+    <Perguntas />
+    <Chamada />
+  </main>
+  <Rodape />
+  <Galeria />
+  <script>import '../scripts/main.ts';</script>
+</Base>

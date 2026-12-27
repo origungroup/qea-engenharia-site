@@ -1,0 +1,7 @@
+---
+interface Props { para: 'anterior' | 'proxima'; rotulo: string; [k: string]: unknown }
+const { para, rotulo, ...resto } = Astro.props;
+---
+<button type="button" class="seta" aria-label={rotulo} data-passo={para === 'proxima' ? 1 : -1} {...resto}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={para === 'proxima' ? 'M3 12h18M15 6l6 6-6 6' : 'M21 12H3M9 6l-6 6 6 6'} /></svg>
+</button>

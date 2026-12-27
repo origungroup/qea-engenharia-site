@@ -1,0 +1,46 @@
+---
+import logo from '../assets/marca/logo-qea.svg?url';
+import Orcamento from './Orcamento.astro';
+import { menu } from '../data/site';
+---
+<header class="topo" data-topo>
+  <div class="barra faixa">
+    <a href="#inicio" class="marca" aria-label="QEA Engenharia, início"><img src={logo} width="366" height="325" alt="" /></a>
+    <nav class="links" aria-label="Seções"><ul>{menu.map((m) => <li><a href={m.href}>{m.texto}</a></li>)}</ul></nav>
+    <div class="acao" data-acao inert><Orcamento /></div>
+    <button type="button" class="abrir" aria-expanded="false" aria-controls="menu-celular" data-menu>
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
+  </div>
+  <nav id="menu-celular" class="painel" aria-label="Seções" hidden>
+    <ul>{menu.map((m) => <li><a href={m.href}>{m.texto}</a></li>)}</ul>
+  </nav>
+</header>
+<style>
+  .topo { position: sticky; top: 0; z-index: 40; background: var(--creme); box-shadow: 0 1px 0 var(--linha); }
+  .barra { height: var(--cabecalho); display: flex; align-items: center; gap: 20px; max-width: none; padding-inline: clamp(20px, 3.4vw, 48px); }
+  .marca { flex: none; }
+  .marca img { width: auto; height: calc(var(--cabecalho) - 18px); }
+  .links { display: none; }
+  .links ul { display: flex; gap: clamp(20px, 2.4vw, 38px); }
+  .links a { display: block; padding-block: 12px; color: var(--navy); font-size: 0.875rem; text-decoration: none; background: linear-gradient(var(--ouro), var(--ouro)) 0 78% / 0 1px no-repeat; transition: background-size 0.25s ease; }
+  .links a:hover { background-size: 100% 1px; }
+  .acao { margin-left: auto; opacity: 0; transition: opacity 0.25s ease; }
+  .acao.visivel { opacity: 1; }
+  .acao :global(.btn) { min-height: 44px; padding: 0.5rem 1.1rem; font-size: 0.6875rem; letter-spacing: 0.09em; }
+  .abrir { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--navy); font-size: 0.875rem; font-weight: 500; }
+  .abrir i { width: 22px; height: 8px; border-block: 1px solid currentColor; transition: height 0.2s ease; }
+  .abrir[aria-expanded='true'] i { height: 1px; border-bottom: 0; }
+  .painel { position: absolute; inset: 100% 0 auto; background: var(--creme); border-top: 1px solid var(--linha); padding: 12px 20px 28px; height: calc(100svh - var(--cabecalho)); overflow: auto; }
+  .painel a { display: block; padding: 14px 0; border-bottom: 1px solid var(--linha); font: 500 1.75rem/1.2 var(--serifa); color: var(--navy); text-decoration: none; }
+  .acao :global(.btn) { white-space: nowrap; }
+  @media (max-width: 459px) { .acao :global(.btn) { padding-inline: 0.8rem; letter-spacing: 0.05em; } .abrir { position: relative; } .abrir span { position: absolute; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-width: 359px) { .barra { gap: 12px; padding-inline: 14px; } .acao :global(.btn) { padding-inline: 0.6rem; font-size: 0.625rem; letter-spacing: 0.03em; } }
+  @media (min-width: 1000px) {
+    .barra { display: grid; grid-template-columns: 1fr auto 1fr; }
+    .links { display: block; }
+    .acao { justify-self: end; }
+    .acao :global(.btn) { padding-inline: 1.4rem; font-size: 0.75rem; letter-spacing: 0.12em; }
+    .abrir, .painel { display: none; }
+  }
+</style>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 325" role="img" aria-label="QEA Engenharia">
+  <defs>
+    <radialGradient id="qea-azul" gradientUnits="userSpaceOnUse" cx="158" cy="22" r="300">
+      <stop offset="0" stop-color="#5690B4"/><stop offset=".12" stop-color="#3F7494"/><stop offset=".3" stop-color="#1C4059"/><stop offset=".55" stop-color="#122B3E"/><stop offset="1" stop-color="#0E2131"/>
+    </radialGradient>
+    <linearGradient id="qea-ouro" gradientUnits="userSpaceOnUse" x1="200" y1="126" x2="215" y2="246">
+      <stop offset="0" stop-color="#F6E0A4"/><stop offset=".35" stop-color="#DDB876"/><stop offset=".7" stop-color="#B08C55"/><stop offset="1" stop-color="#7E6038"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#qea-azul)" d="M301 260A152.5 152.5 0 0 1 94 295L85 300Q82 301 79 299Q59 284 45 265Q43 262 45 260L52 249A152.5 152.5 0 0 1 32.5 198L6 192.500Q3 191.5 2.5 188Q1.5 168 4 148Q4.5 145 7.5 144L32 138A152.5 152.5 0 0 1 46.5 97L36 77Q34.5 74 37 71Q51 51 71 36Q74 34 77 36.500L96 47.500A152.5 152.5 0 0 1 130 32L133 10Q133.5 7 137 6Q149 3 162 2Q165 2 167 4L187 33.500C247 36 303 78 322.5 139.500C310 112 298 97 279 84C252 62 218 50 181.5 50A119 119 0 1 0 181.5 288.200C219 288.2 251 277 278 253L292 254.500Q295 252 293 247.500L261 210H293.500L344.5 275L339 277.500Q330 280 320.5 280L306 262.500Q303.5 259.5 301 260Z"/>
+  <path fill="none" stroke="#E9C98A" stroke-width="2.4" d="M84 102A117.6 117.6 0 0 0 181.5 286.900C218 286.9 250 276 277 252.500L292 254M261 209.200H293"/>
+  <path fill="url(#qea-ouro)" d="M112 130H213.500L203.5 144H126.500V165H189.500L180.5 178.500H126.500V200.500H207.500L256.5 132Q261 126.5 266 132L363.5 245.500L341 243L261.5 151L215.5 215.500H112Z"/>
+</svg>

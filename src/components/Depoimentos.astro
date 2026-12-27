@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import { fotoPessoa } from '../data/fotos';
+import { clientes, arquitetos } from '../data/conteudo';
+import Orcamento from './Orcamento.astro';
+import Seta from './Seta.astro';
+---
+<section id="depoimentos" class="secao">
+  <div class="faixa">
+    <h2>O que dizem <em>clientes</em> e arquitetos</h2>
+
+    <div class="clientes" data-carrossel data-altura>
+      <div class="trilho" data-trilho tabindex="0" role="group" aria-label="Falas dos clientes">
+        {clientes.map((c) => (
+          <figure>
+            <div class="foto"><Image src={fotoPessoa(c.foto)} alt={c.detalhe ? `Loja ${c.detalhe}` : c.nome} widths={[320, 500, 800]} sizes="(min-width: 760px) 320px, 40vw" format="webp" quality={78} /></div>
+            <div>
+              <blockquote>“{c.fala}”</blockquote>
+              <figcaption><strong>{c.nome}</strong>{c.detalhe && <span>{c.detalhe}</span>}</figcaption>
+            </div>
+          </figure>
+        ))}
+      </div>
+      <div class="passos">
+        <Seta para="anterior" rotulo="Depoimento anterior" />
+        <span class="conta" data-conta>1/{clientes.length}</span>
+        <Seta para="proxima" rotulo="Próximo depoimento" />
+      </div>
+    </div>
+
+    <ul class="arquitetos">
+      {arquitetos.map((a, i) => (
+        <li>
+          <div class="quem">
+            <Image src={fotoPessoa(a.foto)} alt={a.nome} width={168} height={168} format="webp" quality={80} />
+            <p><strong>{a.nome}</strong><span>{a.detalhe}</span></p>
+          </div>
+          <blockquote>
+            <p>“{a.fala[0]}</p>
+            <div id={`fala-${i}`} class="resto" data-resto>
+              {a.fala.slice(1).map((p, j, r) => <p>{p}{j === r.length - 1 && '”'}</p>)}
+            </div>
+          </blockquote>
+          <button type="button" class="elo" aria-expanded="true" aria-controls={`fala-${i}`} data-ler hidden>Ler menos</button>
+        </li>
+      ))}
+    </ul>
+    <div class="fecho"><Orcamento /></div>
+  </div>
+</section>
+<style>
+  .clientes { margin-top: clamp(40px, 5vw, 72px); }
+  .clientes .trilho { align-items: flex-start; }
+  .clientes[data-altura] .trilho { transition: height 0.3s ease; }
+  .clientes figure { display: grid; gap: 22px; }
+  .clientes .foto { width: 128px; aspect-ratio: 1; }
+  .clientes blockquote { font: 500 clamp(1.5rem, 2.75vw, 2.375rem)/1.24 var(--serifa); font-variant-numeric: lining-nums; color: var(--navy); letter-spacing: -0.005em; text-wrap: pretty; }
+  figcaption { margin-top: 20px; line-height: 1.5; }
+  strong { display: block; font-weight: 500; color: var(--navy); }
+  span { font-size: 0.9375rem; }
+  .passos { display: flex; align-items: center; margin: 20px 0 0 -9px; }
+
+  .arquitetos { display: grid; gap: 48px; margin-top: clamp(64px, 7vw, 104px); }
+  .arquitetos li { border-top: 1px solid var(--linha); padding-top: 24px; }
+  .quem { display: flex; align-items: center; gap: 16px; }
+  .quem :global(img) { width: 84px; height: 84px; object-fit: cover; }
+  .quem p { line-height: 1.45; }
+  .arquitetos blockquote { margin-top: 20px; font: 500 1.3125rem/1.42 var(--serifa); font-variant-numeric: lining-nums; color: var(--grafite); }
+  .arquitetos blockquote p + p, .resto { margin-top: 0.8em; }
+  @media (min-width: 760px) {
+    .clientes figure { grid-template-columns: 300px 1fr; gap: 56px; }
+    .clientes .foto { width: 100%; }
+    .passos { margin-left: 347px; }
+  }
+  @media (min-width: 1000px) { .arquitetos { grid-template-columns: repeat(3, 1fr); gap: 48px; align-items: start; } .clientes figure { grid-template-columns: 340px 1fr; gap: 72px; } .passos { margin-left: 403px; } }
+</style>
